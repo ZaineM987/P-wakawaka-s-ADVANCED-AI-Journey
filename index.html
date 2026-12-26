@@ -1,1 +1,3135 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <!-- Restored pinch-zoom accessibility (removed user-scalable=no / maximum-scale=1.0) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pīwakawaka's Advanced AI Journey</title>
+    <!-- Tailwind CSS CDN for responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js CDN for synthesized, zero-external-URL sound effects and ambient music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-verified Gold Master Typography: Lora (700) for warm headings + Inter for crisp mobile UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           GOLD MASTER PĪWAKAWAKA ADVANCED SANCTUARY STYLESHEET (AGES 4-6)
+           - Subject: Artificial Intelligence Foundations (Core 50 • v1.1 Gold Master)
+           - Certified: Adapted Pīwakawaka 9-Phase QATP (Phases 0-8)
+           - Macron-safe Lora 700 + Inter lock (zero synthetic bold clipping)
+           - Unified Pounamu Fern-Mist calming low-glare backdrop (#ecf7f2)
+           - Unrestricted smartphone vertical scrolling (touch-action: pan-y)
+           - Full WCAG 2.1 AA contrast & prefers-reduced-motion coverage
+           ===================================================================== */
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ecf7f2;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            touch-action: pan-y !important;
+        }
 
+        /* Macron-Verified Heading Lock: prevents fallback substitution & top-edge clipping */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        /* Subtle Botanical / Sanctuary Grid Pattern */
+        .sanctuary-grid {
+            background-image:
+                radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 2px, transparent 2px),
+                linear-gradient(to right, rgba(5, 150, 105, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(5, 150, 105, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        /* Gentle ambient animations */
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast {
+            animation: bounce-fast 0.55s ease-in-out infinite;
+        }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px) scale(1.05); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2.5s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.28); }
+            100% { box-shadow: 0 0 32px rgba(14, 165, 233, 0.45); }
+        }
+
+        .animate-next-pulse {
+            animation: next-pulse 1.6s ease-in-out infinite;
+        }
+        @keyframes next-pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 6px 0px #065f46, 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            50% { transform: scale(1.025); box-shadow: 0 6px 0px #065f46, 0 0 0 12px rgba(16, 185, 129, 0); }
+        }
+
+        /* Tactile child-friendly game buttons with pan-y scroll safety */
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(6, 95, 70, 0.18);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px) !important;
+            box-shadow: 0 2px 0px rgba(0, 0, 0, 0.15) !important;
+        }
+        .level-locked {
+            filter: grayscale(100%) opacity(0.62);
+            pointer-events: none;
+        }
+
+        /* Gentle shake for wrong-answer cue (never harsh) */
+        .error-shake {
+            animation: shake 0.42s cubic-bezier(.36, .07, .19, .97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /* Screen slide transitions */
+        .screen-container {
+            transition: transform 0.55s cubic-bezier(0.34, 1.36, 0.64, 1), opacity 0.4s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Confetti particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            animation: pop 0.95s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 100;
+            font-size: 2rem;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.45) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Mastery-driven progress stars */
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 5px rgba(245, 158, 11, 0.8));
+            transform: scale(1.12);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.35);
+            transform: scale(0.88);
+            transition: all 0.25s;
+        }
+
+        /* Smartphone Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y !important;
+        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 185, 129, 0.08); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(5, 150, 105, 0.45); border-radius: 10px; }
+
+        /* Active TTS highlight halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(14, 165, 233, 0.55) !important;
+            border-color: #0284c7 !important;
+            transform: scale(1.015);
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* Speech bubble pointer */
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -21px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: #6ee7b7 transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+        }
+
+        /* Ambient floating AI sanctuary motifs (opacity: 0.32) */
+        .ambient-motif {
+            position: absolute;
+            opacity: 0.32;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+        }
+        @keyframes drift {
+            from { transform: translateX(-18vw) rotate(0deg); }
+            to { transform: translateX(118vw) rotate(360deg); }
+        }
+
+        .sun-glow {
+            position: absolute;
+            top: -12%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: pulse-sun 6s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-sun {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.18); }
+        }
+
+        /* WCAG 2.1 AA Sensory Accessibility: Complete Reduced Motion Coverage */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float,
+            .animate-bounce,
+            .animate-bounce-fast,
+            .animate-pulse-glow,
+            .animate-next-pulse,
+            .ambient-motif,
+            .sun-glow,
+            .error-shake {
+                animation: none !important;
+            }
+            .screen-container,
+            .game-btn,
+            .star-filled,
+            .star-empty {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         AMBIENT ARTIFICIAL INTELLIGENCE SANCTUARY BACKGROUND
+         ===================================================================== -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden sanctuary-grid" aria-hidden="true">
+        <div class="sun-glow"></div>
+        <div class="ambient-motif" style="top: 12%; animation-duration: 54s; font-size: 3.1rem;">🧠</div>
+        <div class="ambient-motif" style="top: 34%; animation-duration: 68s; animation-delay: -22s; font-size: 3.0rem;">🤖</div>
+        <div class="ambient-motif" style="top: 56%; animation-duration: 60s; animation-delay: -11s; font-size: 3.2rem;">✨</div>
+        <div class="ambient-motif" style="top: 76%; animation-duration: 74s; animation-delay: -34s; font-size: 3.0rem;">💡</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-emerald-100/75 to-transparent opacity-80"></div>
+    </div>
+
+    <!-- =====================================================================
+         10/10 ENDEMIC & NATIVE AOTEAROA NEW ZEALAND WILDLIFE SVG TEMPLATES
+         (Replaced legacy domesticated svg-huntaway with endemic svg-kereru)
+         ===================================================================== -->
+    <!-- 1. Pīwakawaka (Fantail) - Flagship Host (Hub, Level 1, & Grand Finale) -->
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Pīwakawaka the fantail bird">
+            <path d="M44,56 C18,38 8,58 14,79 C29,69 44,74 54,64 Z" fill="#9E7B56"/>
+            <path d="M14,79 C24,84 44,83 54,73" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18,69 C28,72 41,72 51,66" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M40,56 C40,40 50,30 65,30 C76,30 81,40 76,55 C71,70 50,75 40,56 Z" fill="#8B5A2B"/>
+            <path d="M58,32 C70,32 76,42 71,52 L54,48 Z" fill="#3D2B1F"/>
+            <path d="M62,36 Q68,35 71,38" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="56" cy="54" rx="14" ry="10" fill="#F2D7B6"/>
+            <path d="M76,44 L87,42 L78,49 Z" fill="#262626"/>
+            <circle cx="67" cy="40" r="3.2" fill="#111"/>
+            <circle cx="68" cy="39" r="1.1" fill="#FFF"/>
+            <path d="M51,70 L46,85 M57,70 L58,85" stroke="#262626" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 2. Kekeno (NZ Fur Seal) -->
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kekeno the New Zealand fur seal">
+            <path d="M10,84 C30,94 70,94 80,69 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,84 Z" fill="#4A4441"/>
+            <path d="M40,70 C50,85 70,80 60,65 Z" fill="#2F2B29"/>
+            <circle cx="66" cy="35" r="3.2" fill="#000"/>
+            <circle cx="67" cy="34" r="1" fill="#FFF"/>
+            <circle cx="80" cy="32" r="3.8" fill="#1A1A1A"/>
+            <path d="M82,35 L95,39 M82,38 L93,45" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 3. Kiwi -->
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kiwi bird">
+            <path d="M42,75 L42,90 M36,90 L48,90 M60,75 L60,90 M54,90 L66,90" stroke="#D97736" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="52" cy="56" rx="34" ry="25" fill="#634535"/>
+            <circle cx="27" cy="45" r="15" fill="#634535"/>
+            <path d="M14,49 Q6,64 3,80" stroke="#E8C39E" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="22" cy="42" r="2.8" fill="#000"/>
+            <circle cx="23" cy="41" r="0.9" fill="#FFF"/>
+        </svg>
+    </template>
+
+    <!-- 4. Kererū (NZ Wood Pigeon - Endemic) -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kererū the New Zealand wood pigeon">
+            <path d="M22,68 L6,86 L24,84 L36,72 Z" fill="#1E3A5F"/>
+            <ellipse cx="50" cy="58" rx="30" ry="26" fill="#0F766E"/>
+            <path d="M36,46 C48,48 64,54 68,74 C56,84 36,82 28,68 C28,58 31,50 36,46 Z" fill="#FFFFFF"/>
+            <path d="M38,44 C52,40 70,48 72,64 C60,64 46,56 38,44 Z" fill="#6D28D9" opacity="0.85"/>
+            <circle cx="68" cy="32" r="15" fill="#047857"/>
+            <path d="M81,29 L95,33 L80,38 Z" fill="#DC2626"/>
+            <path d="M81,29 L88,31 L81,34 Z" fill="#F59E0B"/>
+            <circle cx="71" cy="29" r="3.6" fill="#DC2626"/>
+            <circle cx="71" cy="29" r="2" fill="#111"/>
+            <circle cx="72" cy="28" r="0.8" fill="#FFF"/>
+            <path d="M44,82 L42,93 M56,82 L58,93" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 5. Kea (Alpine Parrot) -->
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kea the alpine parrot">
+            <path d="M40,80 L40,91 M55,80 L55,91" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L6,85 L26,75 Z" fill="#4D5E3C"/>
+            <ellipse cx="45" cy="56" rx="25" ry="29" fill="#5E6B45"/>
+            <path d="M40,55 C55,55 60,70 45,75 Z" fill="#EA580C"/>
+            <circle cx="60" cy="35" r="18" fill="#5E6B45"/>
+            <path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#3F3F46"/>
+            <circle cx="65" cy="32" r="2.8" fill="#000"/>
+            <circle cx="66" cy="31" r="0.9" fill="#FFF"/>
+        </svg>
+    </template>
+
+    <!-- 6. Whio (Blue Duck) -->
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Whio the blue duck">
+            <ellipse cx="48" cy="61" rx="34" ry="24" fill="#475569"/>
+            <circle cx="74" cy="40" r="15" fill="#475569"/>
+            <path d="M68,55 Q78,80 40,84 Z" fill="#9A3412" opacity="0.85"/>
+            <path d="M85,36 Q98,40 88,45 Z" fill="#FDE68A"/>
+            <circle cx="77" cy="36" r="3" fill="#FACC15"/>
+            <circle cx="77" cy="36" r="1.6" fill="#000"/>
+        </svg>
+    </template>
+
+    <!-- 7. Tūī -->
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Tūī bird">
+            <path d="M28,80 Q50,90 66,70 Q76,40 60,30 Q40,30 28,52 Z" fill="#0F172A"/>
+            <path d="M32,56 Q48,46 62,64 Q46,72 32,56 Z" fill="#0F766E" opacity="0.65"/>
+            <circle cx="57" cy="57" r="6.5" fill="#FFFFFF"/>
+            <circle cx="63" cy="60" r="4.5" fill="#FFFFFF"/>
+            <circle cx="65" cy="36" r="2.6" fill="#000"/>
+            <circle cx="66" cy="35" r="0.9" fill="#FFF"/>
+            <path d="M68,32 Q87,35 69,41 Z" fill="#1E293B"/>
+        </svg>
+    </template>
+
+    <!-- 8. Ruru (Morepork Owl) -->
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Ruru the morepork owl">
+            <ellipse cx="50" cy="66" rx="30" ry="25" fill="#5C4033"/>
+            <circle cx="50" cy="36" r="22" fill="#4A3020"/>
+            <circle cx="40" cy="36" r="8.5" fill="#FACC15"/>
+            <circle cx="60" cy="36" r="8.5" fill="#FACC15"/>
+            <circle cx="40" cy="36" r="3.5" fill="#111"/>
+            <circle cx="60" cy="36" r="3.5" fill="#111"/>
+            <circle cx="41" cy="35" r="1.2" fill="#FFF"/>
+            <circle cx="61" cy="35" r="1.2" fill="#FFF"/>
+            <path d="M45,45 L55,45 L50,55 Z" fill="#1F2937"/>
+        </svg>
+    </template>
+
+    <!-- 9. Takahē -->
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Takahē bird">
+            <ellipse cx="45" cy="60" rx="34" ry="29" fill="#1D4ED8"/>
+            <path d="M26,46 C44,38 66,44 72,62 C56,64 34,62 26,46 Z" fill="#0D9488"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#1E3A8A"/>
+            <path d="M80,29 Q97,44 80,55 Z" fill="#DC2626"/>
+            <circle cx="75" cy="35" r="2.8" fill="#000"/>
+            <circle cx="76" cy="34" r="0.9" fill="#FFF"/>
+            <path d="M35,80 L35,94 M55,80 L55,94" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 10. Kākāpō -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kākāpō the night parrot">
+            <ellipse cx="50" cy="56" rx="35" ry="38" fill="#4D7C0F"/>
+            <circle cx="50" cy="35" r="21" fill="#65A30D"/>
+            <ellipse cx="50" cy="38" rx="16" ry="13" fill="#BEF264" opacity="0.5"/>
+            <path d="M44,40 L56,40 L50,52 Z" fill="#D6D3D1"/>
+            <circle cx="42" cy="33" r="3" fill="#111"/>
+            <circle cx="58" cy="33" r="3" fill="#111"/>
+            <circle cx="43" cy="32" r="1" fill="#FFF"/>
+            <circle cx="59" cy="32" r="1" fill="#FFF"/>
+            <path d="M16,56 Q6,70 16,84" stroke="#365314" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- =====================================================================
+         320px-HARDENED 5-CONTROL TOP-RIGHT BAR (<= 172px at 320px width)
+         ===================================================================== -->
+    <div id="top-controls-bar" class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center max-w-[172px] min-[375px]:max-w-none justify-end">
+        <button id="btn-educator" type="button" class="game-btn bg-amber-700 hover:bg-amber-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Educator Notes & Voice Settings" aria-label="Educator Notes and Voice Settings">🎓</button>
+        <button id="btn-sfx" type="button" aria-pressed="true" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Sound Effects: ON" aria-label="Toggle Sound Effects">🔔</button>
+        <button id="btn-music" type="button" aria-pressed="false" class="game-btn bg-slate-500 hover:bg-teal-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Background Music: OFF" aria-label="Toggle Background Music">🎵</button>
+        <button id="btn-speed" type="button" data-silent-click="true" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full h-[30px] min-w-[34px] min-[375px]:h-9 min-[375px]:min-w-[40px] px-1.5 sm:px-3.5 sm:h-12 flex items-center justify-center gap-1 text-sm min-[375px]:text-lg sm:text-xl font-extrabold border-2 sm:border-4 border-white shadow-md shrink-0" title="Voice Speed: Storytime Slow (Tap to change)" aria-label="Change Voice Speed">
+            <span id="speed-icon">🐢</span>
+            <span id="speed-label" class="hidden sm:inline text-xs sm:text-sm tracking-tight">Slow</span>
+        </button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-sky-700 hover:bg-sky-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Read Aloud (Tap to play or stop)" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- =====================================================================
+         MAIN HUB SCREEN (UNIFIED SCROLL AREA FOR 320x568 SHORT-SCREEN COMFORT)
+         ===================================================================== -->
+    <div id="screen-hub" aria-hidden="false" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-14 sm:pt-20 z-20 pointer-events-none">
+        <div id="hub-scroll-area" class="w-full flex-1 min-h-0 overflow-y-auto scroll-area pointer-events-auto px-3 sm:px-4 pb-[25svh] sm:pb-16">
+            <div class="w-full max-w-5xl mx-auto flex flex-col items-center">
+                <!-- Hub Header Banner with Flagship Pīwakawaka (Tap to listen/pause) -->
+                <div id="hub-banner" data-silent-click="true" role="button" tabindex="0" class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-xl border-4 border-emerald-300 mb-4 sm:mb-6 text-center max-w-3xl z-10 shrink-0 relative overflow-hidden w-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-500" title="Tap to listen or stop welcome message">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-500"></div>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mt-1">
+                        <div id="hub-mascot" class="animate-float shrink-0 w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center"></div>
+                        <div class="text-center sm:text-left">
+                            <div id="hub-mode-tag" class="inline-block bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
+                                🧠 Core 50 • Ages 4–6 Artificial Intelligence Journey
+                            </div>
+                            <!-- Macron-safe pt-1.5 pb-0.5 padding on gradient h1 -->
+                            <h1 class="text-xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-sky-800 pt-1.5 pb-0.5 serif-heading">Pīwakawaka's Advanced AI Journey</h1>
+                        </div>
+                    </div>
+                    <p class="text-emerald-950 text-sm sm:text-xl font-bold mt-2" id="hub-instruction">Kia ora! Let's explore the amazing world of Artificial Intelligence together across Aotearoa!</p>
+                    <p id="hub-audio-hint" class="text-[11px] sm:text-xs font-bold text-sky-800 mt-1">🔊 Auto-read active • Tap banner anytime to replay or pause</p>
+                    <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                        <span id="hub-mastery-pill" class="inline-flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 text-amber-900 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">⭐ 0 / 50 Concepts Mastered</span>
+                        <!-- Shown only during non-polluting QA Preview Mode -->
+                        <span id="hub-qa-banner" class="hidden inline-flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">🔍 QA Preview — Progress Not Saved</span>
+                    </div>
+                </div>
+
+                <!-- Level Map Grid (10 Levels = 50 Concepts across 6 Audited Domains) -->
+                <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full"></div>
+
+                <!-- Educator & QA Testing Bar (WCAG AA >= 4.5:1 button contrast) -->
+                <div class="mt-6 w-full bg-white/90 border-2 border-emerald-200 rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+                    <div class="text-xs sm:text-sm font-bold text-slate-700 text-center sm:text-left">
+                        <span class="text-emerald-900 font-extrabold">Kaiako &amp; QA Controls:</span> Preview all 10 levels without altering saved learner stars, or reset progress cleanly.
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button id="btn-qa-unlock" type="button" aria-pressed="false" class="game-btn bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full border-2 border-white shadow">🔓 QA: Unlock All (OFF)</button>
+                        <button id="btn-reset-progress" type="button" class="game-btn bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full border-2 border-white shadow">🔄 Reset Progress</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL PLAY SCREEN (320px-SAFE LEFT HEADER + 45svh SCROLL CUSHION)
+         ===================================================================== -->
+    <div id="screen-level" aria-hidden="true" inert class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-20 pointer-events-none">
+
+        <!-- Top-Left Navigation & Mastery Stars (capped at max-w-[40%] for >= 36px gap at 320px) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3 pointer-events-auto max-w-[40%] sm:max-w-[46%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-600 hover:bg-rose-500 text-white rounded-full px-2.5 py-1 sm:px-6 sm:py-2.5 font-extrabold text-xs sm:text-xl border-2 sm:border-4 border-white whitespace-nowrap shadow-md">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-4 py-1 sm:py-2 flex items-center gap-0.5 sm:gap-1.5 shadow-md border-2 border-emerald-300 flex-nowrap" aria-label="Level mastery stars"></div>
+        </div>
+
+        <!-- Scrollable Play Area -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 pt-2 sm:px-8 sm:pt-4 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-4xl mx-auto">
+
+                <!-- Non-polluting QA Preview indicator on Level Screen -->
+                <div id="level-qa-banner" class="hidden bg-amber-100 border-2 border-amber-400 text-amber-950 text-[11px] sm:text-xs font-extrabold px-3 py-0.5 rounded-full mb-2 shadow-sm text-center">
+                    🔍 QA Preview Mode — Test answers will not overwrite saved progress
+                </div>
+
+                <!-- Concept Visibility Badge for Parents & Kaiako -->
+                <div id="concept-badge" class="bg-emerald-100/95 border-2 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-2.5 shadow-sm text-center max-w-full"></div>
+
+                <!-- Speech Bubble Prompt (Single-bound toggleSpeak listener) -->
+                <div id="instruction-box" data-silent-click="true" role="button" tabindex="0" class="speech-bubble bg-white p-4 sm:p-8 rounded-3xl shadow-xl border-4 sm:border-[6px] border-emerald-200 text-center w-full mb-5 sm:mb-7 transition-all duration-300 z-20 cursor-pointer" title="Tap to listen or stop">
+                    <p id="level-instruction" class="text-lg sm:text-3xl text-slate-800 leading-snug serif-heading"></p>
+                    <p class="text-[11px] sm:text-xs font-bold text-sky-800 mt-1.5">🔊 Tap bubble to listen or pause</p>
+                </div>
+
+                <!-- Native Wildlife Host + Visual Emoji Circle side-by-side on mobile -->
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-4 sm:mb-6 z-10">
+                    <div id="level-character" class="transform origin-bottom filter drop-shadow-xl"></div>
+                    <div id="level-visual" class="bg-white/95 p-3 sm:p-6 rounded-full shadow-lg border-4 border-emerald-100 flex items-center justify-center w-20 h-20 sm:w-28 sm:h-28 text-5xl sm:text-7xl animate-pulse-glow" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <!-- Interactive Mobile Scroll Cue -->
+            <button id="btn-scroll-cue" type="button" class="bg-emerald-100/95 hover:bg-emerald-200 text-emerald-950 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full border border-emerald-300 mb-3 flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer">
+                <span>↕️</span> Swipe or tap to see all 3 choices
+            </button>
+
+            <!-- Inline Gentle Retry Hint Banner (shown on wrong tap) -->
+            <div id="feedback-hint-banner" role="status" aria-live="polite" class="hidden w-full max-w-3xl mb-3 bg-amber-50 border-4 border-amber-300 text-amber-950 rounded-3xl px-4 py-3 sm:px-6 sm:py-4 text-center shadow-md shrink-0">
+                <p id="feedback-hint-text" class="text-sm sm:text-xl font-extrabold"></p>
+            </div>
+
+            <!-- 3 Shuffled Tactile Pastel Answer Cards -->
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-4 shrink-0 px-0.5 sm:px-2"></div>
+
+            <!-- Inline Celebration Banner + Big Tactile "Next Discovery!" Button (Zero Auto-Advance Cutoff) -->
+            <div id="celebration-panel" role="status" aria-live="polite" class="hidden w-full max-w-3xl mt-4 bg-emerald-50 border-4 border-emerald-400 rounded-3xl p-4 sm:p-6 text-center shadow-xl shrink-0">
+                <div class="text-3xl sm:text-4xl mb-1" aria-hidden="true">🎉⭐🧠</div>
+                <p id="celebration-msg" class="text-base sm:text-2xl font-extrabold text-emerald-950 mb-4 leading-snug"></p>
+                <button id="btn-next-question" type="button" class="game-btn animate-next-pulse bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl sm:text-3xl py-3.5 sm:py-5 px-8 rounded-full border-4 border-white w-full sm:w-auto sm:min-w-[280px] shadow-xl">
+                    Next Discovery! ➡️
+                </button>
+            </div>
+
+            <!-- Mandatory h-[45svh] Smartphone Bottom Scroll Cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL COMPLETE SUCCESS MODAL (Accessible ARIA Dialog)
+         ===================================================================== -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-400 text-center max-w-md w-full transform transition-transform scale-95" id="success-box">
+            <div class="text-7xl mb-4 motion-safe:animate-bounce" aria-hidden="true">🧠</div>
+            <h2 class="text-3xl sm:text-4xl text-emerald-800 mb-3 serif-heading" id="success-title">Ka pai! Super AI Explorer!</h2>
+            <p class="text-lg sm:text-2xl font-bold text-slate-700 mb-6" id="success-msg">You unlocked the next Artificial Intelligence adventure!</p>
+            <button id="btn-next-level" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-lg">Back to Adventure Map 🗺️</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         GRAND FINALE MODAL (Features Flagship Pīwakawaka)
+         ===================================================================== -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="fixed inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-500 text-center max-w-lg w-full transform transition-transform scale-95 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 sanctuary-grid opacity-30 pointer-events-none" aria-hidden="true"></div>
+            <div id="finale-mascot" class="mx-auto mb-2 flex justify-center motion-safe:animate-bounce relative z-10"></div>
+            <div class="text-5xl mb-3 relative z-10" aria-hidden="true">🧠🤖✨👑</div>
+            <!-- Macron-safe pt-1.5 pb-0.5 on gradient h2 -->
+            <h2 id="finale-title" class="text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-sky-800 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p id="finale-msg" class="text-base sm:text-xl font-bold text-slate-700 mb-6 relative z-10">You completed all 50 Artificial Intelligence concepts! You know how smart data, helpful patterns, kindness, and human imagination work together!</p>
+            <button id="btn-finale-map" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Celebrate on the Map! 🎉</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         EDUCATOR NOTES, ACADEMIC CITATIONS, AUDIT MATRIX & VOICE SELECTOR MODAL
+         (Focuses top #educator-title on open so scroll position stays at top)
+         ===================================================================== -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="fixed inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-6">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-2xl border-4 sm:border-8 border-emerald-500 max-w-3xl w-full transform transition-transform scale-95 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 id="educator-title" tabindex="-1" class="text-2xl sm:text-3xl text-emerald-900 mb-4 text-center serif-heading focus:outline-none">Educator Notes: Artificial Intelligence (Ages 4–6)</h2>
+
+            <!-- Respectful Single-Voice Audio Selector, Auto-Read Options & Test Tool -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 mb-5">
+                <h3 class="text-lg sm:text-xl text-sky-900 mb-2 serif-heading">🔊 Storytime Auto-Read &amp; Voice Selector</h3>
+                <p class="text-xs sm:text-sm font-semibold text-slate-700 mb-3">
+                    Automatically reads aloud from startup and throughout every level—speaking each question and its three shuffled choices in one warm female English voice (NZ → AU → GB → US) at Storytime Slow cadence (0.76× with 420 ms pauses). Case-sensitive acronym matching ensures <em>AI</em> is pronounced clearly without altering words like <em>brain</em>, <em>again</em>, <em>fair</em>, or <em>said</em>.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center mb-3">
+                    <select id="voice-selector" aria-label="Choose Read Aloud Voice" class="flex-1 rounded-xl border-2 border-sky-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-600"></select>
+                    <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-sky-700 hover:bg-sky-600 text-white font-extrabold text-sm px-4 py-2.5 rounded-xl border-2 border-white shrink-0">🔊 Test Read-Aloud</button>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-sky-950 cursor-pointer select-none">
+                    <input id="chk-auto-read-choices" type="checkbox" checked class="w-4 h-4 accent-emerald-700 rounded">
+                    <span>Auto-read all 3 answer cards aloud after each question (best for pre-readers ages 4–6)</span>
+                </label>
+            </div>
+
+            <!-- Academic Grounding & International Standards Block -->
+            <div class="text-slate-800 space-y-4 mb-5 text-sm sm:text-base font-medium leading-relaxed">
+                <p>
+                    This Gold Master application delivers <strong>50 Core Artificial Intelligence Concepts</strong> tailored for Ages 4–6 across four developmental tiers (<em>The Seed</em>, <em>The Sprout</em>, <em>The Stem</em>, and <em>The Bloom</em>) and six foundational AI literacy domains.
+                </p>
+
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 space-y-2">
+                    <h3 class="text-base sm:text-lg text-emerald-950 serif-heading">Pedagogical &amp; Academic Foundations</h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+                        <li><strong>Sweller's Cognitive Load Theory (Sweller, 1988; Sweller, van Merriënboer &amp; Paas, 1998, 2019):</strong> Applies the <em>Modality Effect</em> (paired full-journey Storytime auto-read audio + 50 unique iconic visual emoji anchors), <em>Metaphor-Based Intrinsic Load Reduction</em> (translating Artificial Intelligence ideas such as algorithms, pixels, machine learning, neural networks, computer vision, algorithmic bias, and deepfakes into concrete, fear-free everyday imagery), and <em>Zero-Clutter Extraneous Load Control</em>.</li>
+                        <li><strong>Aotearoa New Zealand Curriculum Alignment:</strong> Grounded in <em>Te Whāriki</em> (Early Childhood Curriculum — Exploration / <em>Mana Aotūroa</em> &amp; Communication / <em>Mana Reo</em>) and <em>Te Mātaiaho</em> / NZC Phase 1 (Years 0–1) play-based experiential inquiry, <em>Manaakitanga</em> (warm encouragement and emotional safety when retrying), and <em>Kaitiakitanga</em> (caring human stewardship of technology).</li>
+                        <li><strong>International Standards Alignment:</strong> Cross-referenced against <em>OECD</em> AI Principles, <em>UNESCO</em> AI Competency Frameworks &amp; Recommendation on the Ethics of AI, <em>WEF</em> Future of Education benchmarks, <em>UNICEF</em> Policy Guidance on AI for Children, and <em>AI4K12</em> Five Big Ideas in AI for foundational literacy, conceptual integrity, and age-appropriate progression.</li>
+                    </ul>
+                </div>
+
+                <!-- Verified Domain Coverage Matrix (Exact Totals: 10+10+10+5+5+10 = 50) -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                    <h3 class="text-base sm:text-lg text-slate-900 mb-2 serif-heading">Verified Domain Coverage Matrix (6 Domains = 50 Concepts, 0 Overlap)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold text-slate-700">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain I • Digital Brains &amp; Smart Machines (#1–10): <span class="text-emerald-800">10</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain II • Data, Patterns, Pixels &amp; Algorithms (#11–20): <span class="text-emerald-800">10</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain III • Listening, Speaking &amp; Learning from Mistakes (#21–30): <span class="text-emerald-800">10</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain IV • Machine Learning, Neural Nets &amp; Generative AI (#31–35): <span class="text-emerald-800">5</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain V • Prediction, Vision &amp; Real-World Helpers (#36–40): <span class="text-emerald-800">5</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain VI • Fairness, Trust &amp; Human Stewardship (#41–50): <span class="text-emerald-800">10</span></div>
+                    </div>
+                </div>
+
+                <!-- Technical, Privacy & Offline Kura Disclosure -->
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3.5 text-xs font-semibold text-slate-700">
+                    <strong class="text-amber-950">Privacy &amp; Kura Deployment Note:</strong> Zero personal information (PII), accounts, or tracking cookies are collected; mastery stars are saved locally on this device only. Styling, fonts, and synthesized audio load via live HTTPS CDNs (Tailwind CSS, Google Fonts <em>Lora</em>/<em>Inter</em>, Tone.js); an active internet connection is required on first load unless cached by the school browser.
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl py-3.5 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Ka pai! Close Notes</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CUSTOM INLINE RESET CONFIRMATION MODAL (Zero confirm() / alert())
+         ===================================================================== -->
+    <div id="modal-reset-confirm" role="dialog" aria-modal="true" aria-labelledby="reset-title" class="fixed inset-0 bg-slate-900/65 flex items-center justify-center z-[90] hidden backdrop-blur-sm pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border-[6px] border-rose-300 text-center max-w-sm w-full">
+            <div class="text-5xl mb-3" aria-hidden="true">🔄</div>
+            <h2 id="reset-title" class="text-2xl text-slate-900 mb-2 serif-heading">Start Fresh?</h2>
+            <p class="text-sm sm:text-base font-semibold text-slate-600 mb-6">This will reset all earned stars and lock levels back to Level 1 so a new child can begin from the start.</p>
+            <div class="flex gap-3">
+                <button id="btn-cancel-reset" type="button" class="game-btn flex-1 bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold py-3 rounded-full border-2 border-white">Cancel</button>
+                <button id="btn-confirm-reset" type="button" class="game-btn flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-full border-2 border-white">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. SAFE TIMER MANAGER (Zero Orphaned Timers Across Screen Switches)
+              - Replaces all legacy raw setTimeout chains to prevent race conditions
+           ===================================================================== */
+        const TimerManager = {
+            activeTimers: new Set(),
+            schedule(callback, delayMs) {
+                const id = window.setTimeout(() => {
+                    this.activeTimers.delete(id);
+                    try { callback(); } catch (err) { console.error('Safe timer callback error:', err); }
+                }, delayMs);
+                this.activeTimers.add(id);
+                return id;
+            },
+            clearAll() {
+                this.activeTimers.forEach(id => window.clearTimeout(id));
+                this.activeTimers.clear();
+            }
+        };
+
+        /* =====================================================================
+           2. UNBIASED FISHER-YATES ARRAY SHUFFLE (Fixes 50/50 Top-Answer Bias)
+           ===================================================================== */
+        function shuffleArray(items) {
+            const arr = items.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+            }
+            return arr;
+        }
+
+        /* =====================================================================
+           3. WCAG 2.1 AA MODAL MANAGER (Strict Focus Trap via Background inert
+              + Top-Scroll Reset + Initial Focus + Focus Restoration on Close)
+           ===================================================================== */
+        const ModalManager = {
+            lastFocusedEl: null,
+
+            setBackgroundInert(isInert) {
+                const topBar = document.getElementById('top-controls-bar');
+                const hubEl = document.getElementById('screen-hub');
+                const levelEl = document.getElementById('screen-level');
+                if (topBar) {
+                    topBar.inert = isInert;
+                    topBar.setAttribute('aria-hidden', String(isInert));
+                }
+                if (isInert) {
+                    if (hubEl) {
+                        hubEl.inert = true;
+                        hubEl.setAttribute('aria-hidden', 'true');
+                    }
+                    if (levelEl) {
+                        levelEl.inert = true;
+                        levelEl.setAttribute('aria-hidden', 'true');
+                    }
+                } else {
+                    setActiveScreen(GameState.currentScreen);
+                }
+            },
+
+            open(modalId, boxId, focusElId) {
+                this.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                const modal = document.getElementById(modalId);
+                const box = boxId ? document.getElementById(boxId) : null;
+                if (!modal) return;
+                this.setBackgroundInert(true);
+                modal.classList.remove('hidden');
+                if (box) box.scrollTop = 0;
+                TimerManager.schedule(() => {
+                    if (modal.classList.contains('hidden')) return;
+                    if (box) {
+                        box.classList.remove('scale-95');
+                        box.scrollTop = 0;
+                    }
+                    const focusTarget = focusElId ? document.getElementById(focusElId) : null;
+                    if (focusTarget) {
+                        try {
+                            focusTarget.focus({ preventScroll: true });
+                        } catch (_) {
+                            focusTarget.focus();
+                        }
+                    }
+                }, 20);
+            },
+
+            close(modalId, boxId, restoreFocus = true) {
+                const modal = document.getElementById(modalId);
+                const box = boxId ? document.getElementById(boxId) : null;
+                if (box) box.classList.add('scale-95');
+                if (modal) modal.classList.add('hidden');
+                this.setBackgroundInert(false);
+                if (restoreFocus && this.lastFocusedEl && typeof this.lastFocusedEl.focus === 'function') {
+                    try { this.lastFocusedEl.focus(); } catch (_) {}
+                }
+                this.lastFocusedEl = null;
+            }
+        };
+
+        /* =====================================================================
+           4. ARTIFICIAL INTELLIGENCE CORE 50 CURRICULUM (10 LEVELS x 5 = 50)
+              - Preserves all 50 original AI concepts upgraded to Gold Master v1.1
+              - Developmental Tiers: The Seed -> The Sprout -> The Stem -> The Bloom
+              - Prompts strictly 5-14 words; zero em-dashes; en-NZ spelling
+              - Options balanced 8-12 words each (anti-cueing length parity)
+              - Warm concept-specific retry hint + celebratory successMsg on all 50
+              - 50/50 100% unique visualEmoji dual-coding anchors
+              - 10/10 Endemic & Native Aotearoa Wildlife Cast (svg-kereru replaces huntaway)
+           ===================================================================== */
+        const allLevelsData = [
+            /* ===============================================================
+               LEVEL 1 — DOMAIN I: DIGITAL BRAINS & SMART MACHINES (#1–#5)
+               =============================================================== */
+            {
+                id: 1,
+                inCore50: true,
+                tier: 'The Seed',
+                title: '1. Seed: Digital Brains',
+                icon: '🧠',
+                subject: 'Domain I: Computers, Human Brains, Digital Brains, AI & Human Builders',
+                characterId: 'svg-piwakawaka',
+                questions: [
+                    {
+                        conceptNumber: 1,
+                        conceptName: 'What Is a Computer?',
+                        instruction: 'What is a computer that sits on our school desk?',
+                        visualEmoji: '💻',
+                        options: [
+                            'A clever electronic machine that helps people learn and solve puzzles!',
+                            'A sleepy fluffy puppy taking long naps inside a cosy basket!',
+                            'A crunchy peanut butter sandwich waiting quietly inside a sunny lunchbox!'
+                        ],
+                        correctAnswer: 'A clever electronic machine that helps people learn and solve puzzles!',
+                        hint: 'Ooh, almost! Think about the clever helper machine with a screen and keys that solves puzzles!',
+                        successMsg: 'Ka pai! Computers are clever helper machines that follow instructions to help people every day!'
+                    },
+                    {
+                        conceptNumber: 2,
+                        conceptName: 'The Human Brain',
+                        instruction: 'Where does your amazing thinking brain live inside your body?',
+                        visualEmoji: '🧠',
+                        options: [
+                            'Safely inside your head where it helps you think and imagine!',
+                            'Tucked down inside your muddy gumboot beside two cosy woollen socks!',
+                            'Chilling quietly inside the kitchen fridge next to cold orange juice!'
+                        ],
+                        correctAnswer: 'Safely inside your head where it helps you think and imagine!',
+                        hint: 'Good try! Give your head a gentle pat—that is where your wonderful thinking brain stays safe!',
+                        successMsg: 'Awesome! Your brain lives safely inside your head and helps you wonder, feel, and learn!'
+                    },
+                    {
+                        conceptNumber: 3,
+                        conceptName: 'Building a Digital Brain',
+                        instruction: 'Can a clever computer have a special kind of brain?',
+                        visualEmoji: '🖥️',
+                        options: [
+                            'Yes, clever people build it a smart digital computer program brain!',
+                            'No, computers only work by sprinkling sparkly fairy dust on keyboards!',
+                            'Only on rainy Tuesdays when friendly frogs jump over garden fences!'
+                        ],
+                        correctAnswer: 'Yes, clever people build it a smart digital computer program brain!',
+                        hint: 'Nearly! Computers do not have real human brains, yet people can build them a digital software brain!',
+                        successMsg: 'Tino pai! Humans write smart computer programs to give machines a helpful digital brain!'
+                    },
+                    {
+                        conceptNumber: 4,
+                        conceptName: 'Artificial Intelligence (AI)',
+                        instruction: 'What special name do we give a smart digital computer brain?',
+                        visualEmoji: '💡',
+                        options: [
+                            'We call it AI, which stands for clever Artificial Intelligence!',
+                            'We call it a noisy silver toaster bouncing around the kitchen!',
+                            'We call it a shiny river pebble resting under leafy ferns!'
+                        ],
+                        correctAnswer: 'We call it AI, which stands for clever Artificial Intelligence!',
+                        hint: 'Almost! Its short two-letter nickname is AI, which stands for Artificial Intelligence!',
+                        successMsg: 'Ka pai! AI stands for Artificial Intelligence—a smart digital helper made by human builders!'
+                    },
+                    {
+                        conceptNumber: 5,
+                        conceptName: 'Human Builders Behind AI',
+                        instruction: 'Who designs, builds, and teaches every smart AI digital brain?',
+                        visualEmoji: '👷‍♀️',
+                        options: [
+                            'Creative human builders and engineers who design helpful rules with care!',
+                            'Playful invisible ghosts floating through dusty attics in striped pyjamas!',
+                            'Singing garden birds dropping shiny twigs down tall brick chimneys!'
+                        ],
+                        correctAnswer: 'Creative human builders and engineers who design helpful rules with care!',
+                        hint: 'Ooh, close! AI never builds itself—caring, creative human people design and teach it!',
+                        successMsg: 'Brilliant! Thoughtful human builders design, test, and guide every AI system we use!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 2 — DOMAIN I: DIGITAL BRAINS & SMART MACHINES (#6–#10)
+               =============================================================== */
+            {
+                id: 2,
+                inCore50: true,
+                tier: 'The Seed',
+                title: '2. Seed: Smart Machines',
+                icon: '🤖',
+                subject: 'Domain I: Staying Awake, Feelings, Robot Bodies, Smart Homes & Imagination',
+                characterId: 'svg-kekeno',
+                questions: [
+                    {
+                        conceptNumber: 6,
+                        conceptName: 'Machines Never Need Sleep',
+                        instruction: 'Does an AI computer helper need a cosy bedtime nap?',
+                        visualEmoji: '💤',
+                        options: [
+                            'No, machines stay awake ready to help whenever people need them!',
+                            'Yes, computers snore loudly under warm blankets all sunny afternoon!',
+                            'Only when someone tucks a tiny teddy bear beside the keyboard!'
+                        ],
+                        correctAnswer: 'No, machines stay awake ready to help whenever people need them!',
+                        hint: 'Good try! People and animals need restful sleep, while machines stay ready as long as they have power!',
+                        successMsg: 'Ka pai! Machines do not get sleepy like living creatures, so they stay ready to help!'
+                    },
+                    {
+                        conceptNumber: 7,
+                        conceptName: 'Human Feelings vs. AI Processing',
+                        instruction: 'Can an AI program truly feel happy, sad, or loved inside?',
+                        visualEmoji: '❤️',
+                        options: [
+                            'No, AI only solves number puzzles without real human feelings inside!',
+                            'Yes, laptops giggle loudly and shed salty tears during rainy movies!',
+                            'Yes, computers throw surprise birthday parties whenever they feel extra cheerful!'
+                        ],
+                        correctAnswer: 'No, AI only solves number puzzles without real human feelings inside!',
+                        hint: 'Nearly! Even if an AI sounds friendly, only living beings like people and animals have real feelings!',
+                        successMsg: 'Awesome! AI solves clever puzzles with maths, while real love and kindness belong to living hearts!'
+                    },
+                    {
+                        conceptNumber: 8,
+                        conceptName: 'What Is a Robot Body?',
+                        instruction: 'What is a robot that works alongside a smart AI brain?',
+                        visualEmoji: '🦾',
+                        options: [
+                            'A sturdy machine body with moving parts that helps carry things!',
+                            'A sweet juicy orange growing high up on a sunny tree!',
+                            'A soft fluffy cloud drifting slowly across a bright blue sky!'
+                        ],
+                        correctAnswer: 'A sturdy machine body with moving parts that helps carry things!',
+                        hint: 'Almost! Think of a helpful machine body with wheels or arms that can carry an AI brain!',
+                        successMsg: 'Tino pai! A robot is a physical machine body that can move, lift, and help in the real world!'
+                    },
+                    {
+                        conceptNumber: 9,
+                        conceptName: 'Everyday AI Helpers at Home',
+                        instruction: 'How can a helpful AI assistant lend a hand inside homes?',
+                        visualEmoji: '📻',
+                        options: [
+                            'A smart speaker can play cheerful songs or answer curious questions!',
+                            'It hides deep in dark forests and refuses to visit houses!',
+                            'It sits at dinner tables munching crunchy carrots and warm toast!'
+                        ],
+                        correctAnswer: 'A smart speaker can play cheerful songs or answer curious questions!',
+                        hint: 'Ooh, close! Many homes have smart speakers or tablets that play music and answer questions when asked!',
+                        successMsg: 'Ka pai! Helpful home AI tools like smart speakers can play tunes, set timers, and share facts!'
+                    },
+                    {
+                        conceptNumber: 10,
+                        conceptName: 'Human Imagination & Empathy',
+                        instruction: 'What magical superpower makes human minds extra special compared to AI?',
+                        visualEmoji: '✨',
+                        options: [
+                            'Humans have true imagination, caring hearts, and brand-new creative dreams!',
+                            'Computers already know every single secret and rule over every family!',
+                            'Machines own the biggest crayons and dream up every rainbow sky!'
+                        ],
+                        correctAnswer: 'Humans have true imagination, caring hearts, and brand-new creative dreams!',
+                        hint: 'Good thinking! AI can copy patterns, yet only humans have true imagination, curiosity, and warm empathy!',
+                        successMsg: 'Brilliant! Human imagination, love, and creativity are true superpowers no computer can replace!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 3 — DOMAIN II: DATA, PATTERNS, PIXELS & ALGORITHMS (#11–#15)
+               =============================================================== */
+            {
+                id: 3,
+                inCore50: true,
+                tier: 'The Sprout',
+                title: '3. Sprout: Learning & Data',
+                icon: '🧩',
+                subject: 'Domain II: Example Learning, Patterns, Recognising Shapes, Data & Words',
+                characterId: 'svg-kiwi',
+                questions: [
+                    {
+                        conceptNumber: 11,
+                        conceptName: 'Learning From Examples',
+                        instruction: 'How does an AI program learn to recognise brand-new things?',
+                        visualEmoji: '🖼️',
+                        options: [
+                            'By studying lots of helpful examples, photos, and clear clues together!',
+                            'By gobbling up giant bowls of crunchy green broccoli at lunchtime!',
+                            'By taking twenty long naps inside a soft hammock every Tuesday!'
+                        ],
+                        correctAnswer: 'By studying lots of helpful examples, photos, and clear clues together!',
+                        hint: 'Ooh, close! Just like looking at picture books, AI learns by studying lots of clear examples!',
+                        successMsg: 'Ka pai! Showing an AI lots of clear, varied examples helps it learn how things look!'
+                    },
+                    {
+                        conceptNumber: 12,
+                        conceptName: 'Spotting Repeating Patterns',
+                        instruction: 'In a pattern of red, blue, red, what colour comes next?',
+                        visualEmoji: '🌈',
+                        options: [
+                            'Blue comes next because the cheerful two-colour pattern keeps repeating neatly!',
+                            'A purple elephant wearing shiny roller skates arrives right after red!',
+                            'Two sleepy yellow bananas hop straight into a bubbly soup pot!'
+                        ],
+                        correctAnswer: 'Blue comes next because the cheerful two-colour pattern keeps repeating neatly!',
+                        hint: 'Good try! Say the pattern softly aloud: red, blue, red... which colour keeps the rhythm going?',
+                        successMsg: 'Awesome! Blue comes next! Spotting repeating patterns is one of AI\'s favourite skills!'
+                    },
+                    {
+                        conceptNumber: 13,
+                        conceptName: 'Generalising to New Examples',
+                        instruction: 'After studying many cat photos, can AI recognise a brand-new cat?',
+                        visualEmoji: '🐈',
+                        options: [
+                            'Yes, it recognises pointy ears, whiskers, and cosy cat shapes well!',
+                            'No, its digital memory disappears completely after just two tiny seconds!',
+                            'It immediately thinks every fluffy purring kitten is a giant bus!'
+                        ],
+                        correctAnswer: 'Yes, it recognises pointy ears, whiskers, and cosy cat shapes well!',
+                        hint: 'Nearly! After seeing lots of cats, AI learns the common shapes of ears and whiskers to spot new ones!',
+                        successMsg: 'Tino pai! Learning shared clues lets AI recognise brand-new photos it has never seen before!'
+                    },
+                    {
+                        conceptNumber: 14,
+                        conceptName: 'What Is Data?',
+                        instruction: 'What do computer builders mean when they talk about data?',
+                        visualEmoji: '🧩',
+                        options: [
+                            'Helpful puzzle pieces of information like numbers, pictures, and sounds!',
+                            'A sticky jar of rainbow jellybeans hidden inside a kitchen cupboard!',
+                            'A super bouncy rubber ball rolling rapidly down a grassy hill!'
+                        ],
+                        correctAnswer: 'Helpful puzzle pieces of information like numbers, pictures, and sounds!',
+                        hint: 'Almost! Think of data as tiny puzzle pieces of information that teach a computer about the world!',
+                        successMsg: 'Ka pai! Data is information—like pictures, sounds, and numbers—that helps AI learn!'
+                    },
+                    {
+                        conceptNumber: 15,
+                        conceptName: 'Text and Words as Data',
+                        instruction: 'Can the written words inside a storybook count as data?',
+                        visualEmoji: '📖',
+                        options: [
+                            'Yes, written words are wonderful data clues that computers can read!',
+                            'No, storybook words are invisible wizard spells floating in thin air!',
+                            'Words only count as data when someone shouts them at clouds!'
+                        ],
+                        correctAnswer: 'Yes, written words are wonderful data clues that computers can read!',
+                        hint: 'Ooh, close! Computers can store letters and stories as digital clues, so words are great data too!',
+                        successMsg: 'Brilliant! Words, stories, and sentences are rich kinds of data that help language AI learn!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 4 — DOMAIN II: DATA, PATTERNS, PIXELS & ALGORITHMS (#16–#20)
+               (Upgraded characterId: endemic svg-kereru replaces svg-huntaway!)
+               =============================================================== */
+            {
+                id: 4,
+                inCore50: true,
+                tier: 'The Sprout',
+                title: '4. Sprout: Pixels & Rules',
+                icon: '📋',
+                subject: 'Domain II: Colour Data, Tiny Pixels, Sorting Toys, Algorithms & Rules',
+                characterId: 'svg-kereru',
+                questions: [
+                    {
+                        conceptNumber: 16,
+                        conceptName: 'Colours and Shapes as Data',
+                        instruction: 'Are the bright colours in your painting a kind of data?',
+                        visualEmoji: '🎨',
+                        options: [
+                            'Yes, bright colours and shapes give computers clear visual data clues!',
+                            'No, colourful paint only belongs on walls and never on screens!',
+                            'Only shiny blue dots count while red and yellow vanish away!'
+                        ],
+                        correctAnswer: 'Yes, bright colours and shapes give computers clear visual data clues!',
+                        hint: 'Good try! Every colour on a screen can be saved as numbers, so colours are wonderful data!',
+                        successMsg: 'Ka pai! Bright colours and clever shapes are all data that computers can read and understand!'
+                    },
+                    {
+                        conceptNumber: 17,
+                        conceptName: 'Tiny Dots Called Pixels',
+                        instruction: 'How does an AI computer inspect a photograph up super close?',
+                        visualEmoji: '🔬',
+                        options: [
+                            'It reads thousands of tiny coloured picture dots called little pixels!',
+                            'It holds a giant brass magnifying glass over a printed book!',
+                            'It sniffs the shiny paper loudly hoping to smell sweet flowers!'
+                        ],
+                        correctAnswer: 'It reads thousands of tiny coloured picture dots called little pixels!',
+                        hint: 'Nearly! Digital pictures are built from tiny coloured squares called pixels that computers can count!',
+                        successMsg: 'Awesome! Pixels are the tiny building-block dots that join together to form every digital photo!'
+                    },
+                    {
+                        conceptNumber: 18,
+                        conceptName: 'Sorting and Classification',
+                        instruction: 'How can a smart AI helper sort a big basket of toys?',
+                        visualEmoji: '🧸',
+                        options: [
+                            'It groups toys neatly by matching shapes, sizes, or bright colours!',
+                            'It tosses every favourite teddy bear straight out into muddy puddles!',
+                            'It only tidies sticky toy blocks while hiding shiny wooden trains!'
+                        ],
+                        correctAnswer: 'It groups toys neatly by matching shapes, sizes, or bright colours!',
+                        hint: 'Almost! Sorting things into tidy groups by shape, size, or colour is a classic AI skill!',
+                        successMsg: 'Tino pai! Grouping items by shared clues helps AI organise toys, photos, and recycling neatly!'
+                    },
+                    {
+                        conceptNumber: 19,
+                        conceptName: 'What Is an Algorithm?',
+                        instruction: 'What is a clever computer algorithm in simple everyday words?',
+                        visualEmoji: '📝',
+                        options: [
+                            'A clear step-by-step recipe of rules that guides a computer smoothly!',
+                            'A friendly green dinosaur stomping happily through tall ferny bush trails!',
+                            'A booming brass trumpet playing silly marching tunes after sunny breakfast!'
+                        ],
+                        correctAnswer: 'A clear step-by-step recipe of rules that guides a computer smoothly!',
+                        hint: 'Ooh, close! Just like following a baking recipe step by step, an algorithm is a list of clear rules!',
+                        successMsg: 'Ka pai! An algorithm is simply a clear step-by-step recipe that tells a computer what to do!'
+                    },
+                    {
+                        conceptNumber: 20,
+                        conceptName: 'Following a Sorting Rule',
+                        instruction: 'If our rule sorts by colour, where does a red apple go?',
+                        visualEmoji: '🍎',
+                        options: [
+                            'Right beside the bright red fire engine in the red basket!',
+                            'Right beside the curvy yellow banana in the sunny yellow basket!',
+                            'Right beside the bright blue ocean wave in the blue basket!'
+                        ],
+                        correctAnswer: 'Right beside the bright red fire engine in the red basket!',
+                        hint: 'Good thinking! Check the colour of the juicy apple and match it with the same colour basket!',
+                        successMsg: 'Brilliant! Red apple matches red fire engine—you followed the colour-sorting algorithm cleanly!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 5 — DOMAIN III: LISTENING, SPEAKING & LEARNING (#21–#25)
+               =============================================================== */
+            {
+                id: 5,
+                inCore50: true,
+                tier: 'The Sprout',
+                title: '5. Sprout: Listening & Voices',
+                icon: '🗣️',
+                subject: 'Domain III: Microphones, Speakers, Sound Matching, Commands & Te Reo Māori',
+                characterId: 'svg-kea',
+                questions: [
+                    {
+                        conceptNumber: 21,
+                        conceptName: 'Microphone Digital Ears',
+                        instruction: 'How can an AI helper hear your friendly voice when you speak?',
+                        visualEmoji: '🎤',
+                        options: [
+                            'A tiny built-in microphone listens to sound waves like a digital ear!',
+                            'It covers both metal corners tightly so no cheerful sounds enter!',
+                            'It only hears people when they yell super loudly from rooftops!'
+                        ],
+                        correctAnswer: 'A tiny built-in microphone listens to sound waves like a digital ear!',
+                        hint: 'Ooh, close! Think of the tiny microphone part on a phone or tablet that catches your voice!',
+                        successMsg: 'Ka pai! A microphone acts like a digital ear, catching your voice so the AI can listen!'
+                    },
+                    {
+                        conceptNumber: 22,
+                        conceptName: 'Speaker Digital Mouths',
+                        instruction: 'How does an AI device speak helpful answers right back to us?',
+                        visualEmoji: '🔊',
+                        options: [
+                            'A built-in speaker turns digital words into clear sound we hear!',
+                            'Computers stay completely silent forever and never make a single sound!',
+                            'Tiny mice whisper quiet secrets softly through small metal charging ports!'
+                        ],
+                        correctAnswer: 'A built-in speaker turns digital words into clear sound we hear!',
+                        hint: 'Good try! Just like the voice reading to you right now, a speaker turns words into sound!',
+                        successMsg: 'Awesome! A speaker acts like a digital mouth so devices can read stories and answers aloud!'
+                    },
+                    {
+                        conceptNumber: 23,
+                        conceptName: 'Speech Recognition',
+                        instruction: 'How does AI figure out which words you just said aloud?',
+                        visualEmoji: '🗣️',
+                        options: [
+                            'Smart software matches your sound wave patterns to known spoken words!',
+                            'It closes its eyes and picks three wild words from hats!',
+                            'It uses secret magic beams to peek straight inside your dreams!'
+                        ],
+                        correctAnswer: 'Smart software matches your sound wave patterns to known spoken words!',
+                        hint: 'Nearly! Every spoken word makes a unique sound pattern that speech software learns to match!',
+                        successMsg: 'Tino pai! Speech recognition turns spoken sound waves into matching words in a blink!'
+                    },
+                    {
+                        conceptNumber: 24,
+                        conceptName: 'Following Voice Commands',
+                        instruction: 'When you kindly ask a smart speaker to play music, what happens?',
+                        visualEmoji: '🎵',
+                        options: [
+                            'It understands your spoken request and follows its rule to play!',
+                            'It rolls under a soft sofa cushion for a quiet snooze!',
+                            'It politely asks you to bake twelve warm chocolate biscuits first!'
+                        ],
+                        correctAnswer: 'It understands your spoken request and follows its rule to play!',
+                        hint: 'Almost! Smart assistants match your voice command to an action rule, like starting a happy song!',
+                        successMsg: 'Ka pai! Voice assistants listen for clear commands and follow helpful rules to take action!'
+                    },
+                    {
+                        conceptNumber: 25,
+                        conceptName: 'Language Translation & Te Reo Māori',
+                        instruction: 'How can AI tools help people learn and share Te Reo Māori?',
+                        visualEmoji: '🌐',
+                        options: [
+                            'Language tools match words between English and Te Reo Māori respectfully!',
+                            'Computers only ever understand chirpy forest bird songs on windy mornings!',
+                            'Translation apps only work outside when sparkling raindrops hit tall umbrellas!'
+                        ],
+                        correctAnswer: 'Language tools match words between English and Te Reo Māori respectfully!',
+                        hint: 'Ooh, close! Translation tools learn word patterns across languages so people can learn and connect!',
+                        successMsg: 'Brilliant! Respectful language tools help whānau and kura learn and celebrate Te Reo Māori together!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 6 — DOMAIN III: LISTENING, SPEAKING & LEARNING (#26–#30)
+               =============================================================== */
+            {
+                id: 6,
+                inCore50: true,
+                tier: 'The Stem',
+                title: '6. Stem: Mistakes & Road Safety',
+                icon: '🚗',
+                subject: 'Domain III: Fixing Mistakes, Patient Practice, Camera Eyes & Red Lights',
+                characterId: 'svg-whio',
+                questions: [
+                    {
+                        conceptNumber: 26,
+                        conceptName: 'Learning From Wrong Guesses',
+                        instruction: 'What do human builders do when an AI makes a mistake?',
+                        visualEmoji: '✏️',
+                        options: [
+                            'We kindly correct its guess and teach it the right answer!',
+                            'We toss the shiny computer straight into a muddy compost bin!',
+                            'The tablet starts crying giant salty puddles over the carpet floor!'
+                        ],
+                        correctAnswer: 'We kindly correct its guess and teach it the right answer!',
+                        hint: 'Good try! Mistakes are helpful learning clues—builders gently show AI the right answer so it improves!',
+                        successMsg: 'Ka pai! Just like us, AI improves when patient teachers correct mistakes and share better clues!'
+                    },
+                    {
+                        conceptNumber: 27,
+                        conceptName: 'Improving With Better Data',
+                        instruction: 'Should we get cross at AI when it mixes up a puzzle?',
+                        visualEmoji: '🔄',
+                        options: [
+                            'No, we calmly give it clearer examples so it tries better!',
+                            'Yes, shouting super loudly at screens makes computer chips work faster!',
+                            'We put the quiet laptop in a dark corner all afternoon!'
+                        ],
+                        correctAnswer: 'No, we calmly give it clearer examples so it tries better!',
+                        hint: 'Nearly! Getting cross never fixes software—adding clearer, fairer training examples helps AI learn!',
+                        successMsg: 'Awesome! Calm problem-solving and better data examples help AI get smarter step by step!'
+                    },
+                    {
+                        conceptNumber: 28,
+                        conceptName: 'Cameras as Digital Eyes',
+                        instruction: 'How can a smart self-driving car watch the road ahead safely?',
+                        visualEmoji: '📸',
+                        options: [
+                            'It uses sharp cameras and sensors like digital eyes watching carefully!',
+                            'It pops two giant metal arms through windows to feel pavements!',
+                            'Friendly owls perch on bonnets hooting loudly at every street corner!'
+                        ],
+                        correctAnswer: 'It uses sharp cameras and sensors like digital eyes watching carefully!',
+                        hint: 'Almost! Smart vehicles use cameras and sensors around the car to spot lanes, signs, and people!',
+                        successMsg: 'Tino pai! Cameras and sensors act as digital eyes so smart vehicles can watch the road closely!'
+                    },
+                    {
+                        conceptNumber: 29,
+                        conceptName: 'Responding to Red Traffic Lights',
+                        instruction: 'What must an AI car do when its cameras spot red lights?',
+                        visualEmoji: '🛑',
+                        options: [
+                            'Slow down smoothly and come to a complete, safe full stop!',
+                            'Zoom forward twice as fast while splashing through bright road puddles!',
+                            'Honk loud musical party horns until every nearby pigeon flies upward!'
+                        ],
+                        correctAnswer: 'Slow down smoothly and come to a complete, safe full stop!',
+                        hint: 'Ooh, close! Red always means stop for every car so people crossing the road stay completely safe!',
+                        successMsg: 'Ka pai! Stopping smoothly at red lights keeps drivers, whānau, and tamariki safe on every street!'
+                    },
+                    {
+                        conceptNumber: 30,
+                        conceptName: 'Safety Rules in Algorithms',
+                        instruction: 'Why does an AI car always stop at bright red traffic lights?',
+                        visualEmoji: '🚦',
+                        options: [
+                            'Because its safety algorithm strictly says red lights always mean stop!',
+                            'Because shiny red lights remind sleepy metal wheels of sweet strawberries!',
+                            'Because tired engine gears love resting for naps at every intersection!'
+                        ],
+                        correctAnswer: 'Because its safety algorithm strictly says red lights always mean stop!',
+                        hint: 'Good thinking! Engineers write strict safety rules right into the car\'s software so safety always comes first!',
+                        successMsg: 'Brilliant! Strict safety algorithms make sure smart machines always obey important road rules!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 7 — DOMAIN IV: MACHINE LEARNING & GENERATIVE AI (#31–#35)
+               =============================================================== */
+            {
+                id: 7,
+                inCore50: true,
+                tier: 'The Stem',
+                title: '7. Stem: Smart Learning Tech',
+                icon: '🕸️',
+                subject: 'Domain IV: Machine Learning, Neural Webs, Creative Mixing, Stories & Chatbots',
+                characterId: 'svg-tui',
+                questions: [
+                    {
+                        conceptNumber: 31,
+                        conceptName: 'Machine Learning Through Practice',
+                        instruction: 'What does the clever name Machine Learning mean for young explorers?',
+                        visualEmoji: '🚴',
+                        options: [
+                            'AI practicing with lots of examples to get steadier each try!',
+                            'A hungry metal toaster munching thick library storybooks after school!',
+                            'A shiny silver robot pedalling a tiny blue bicycle through mud!'
+                        ],
+                        correctAnswer: 'AI practicing with lots of examples to get steadier each try!',
+                        hint: 'Ooh, close! Just like practicing riding a bike, Machine Learning means improving through lots of practice!',
+                        successMsg: 'Ka pai! Machine Learning helps computers get better and better by practicing with helpful examples!'
+                    },
+                    {
+                        conceptNumber: 32,
+                        conceptName: 'Neural Network Helper Webs',
+                        instruction: 'What is a Neural Network inside an advanced AI computer system?',
+                        visualEmoji: '🕸️',
+                        options: [
+                            'A clever digital web of tiny math helpers passing clues along!',
+                            'A busy garden spider spinning silky webs to catch buzzing flies!',
+                            'A woven green fishing net drying gently beside a sandy beach!'
+                        ],
+                        correctAnswer: 'A clever digital web of tiny math helpers passing clues along!',
+                        hint: 'Good try! Inspired by brain pathways, a neural network links lots of tiny helpers working together!',
+                        successMsg: 'Awesome! A neural network connects tiny digital helpers in layers so they can solve tricky puzzles!'
+                    },
+                    {
+                        conceptNumber: 33,
+                        conceptName: 'Generative Art From Patterns',
+                        instruction: 'How can creative AI software draw a brand-new picture for us?',
+                        visualEmoji: '🖌️',
+                        options: [
+                            'By blending shapes and colour patterns learned from many earlier pictures!',
+                            'By walking down busy high streets to buy framed museum paintings!',
+                            'By waving a sparkly wooden wand until butterflies drop rainbow ink!'
+                        ],
+                        correctAnswer: 'By blending shapes and colour patterns learned from many earlier pictures!',
+                        hint: 'Nearly! Generative AI learns patterns of colours and shapes, then mixes them into fresh new drawings!',
+                        successMsg: 'Tino pai! Generative art tools blend learned shapes and colours—guided by creative human ideas!'
+                    },
+                    {
+                        conceptNumber: 34,
+                        conceptName: 'Generative Text & Story Crafting',
+                        instruction: 'How can a language AI help write a fun bedtime story?',
+                        visualEmoji: '📚',
+                        options: [
+                            'By predicting which friendly word fits best next in each sentence!',
+                            'By grabbing ten waxy crayons with invisible fingers to scribble pages!',
+                            'Only by inventing spooky monster tales when thunderclouds rumble outside!'
+                        ],
+                        correctAnswer: 'By predicting which friendly word fits best next in each sentence!',
+                        hint: 'Almost! Language AI reads huge libraries of sentences so it can guess which friendly word fits next!',
+                        successMsg: 'Ka pai! Language AI predicts helpful next words—and you are the storyteller who guides the adventure!'
+                    },
+                    {
+                        conceptNumber: 35,
+                        conceptName: 'What Is a Chatbot?',
+                        instruction: 'What is a helpful Chatbot that you might see on screens?',
+                        visualEmoji: '💬',
+                        options: [
+                            'An AI program you can type or talk with for answers!',
+                            'A tiny wind-up robot chasing sleepy ginger kittens around sunny yards!',
+                            'A noisy wooden box packed full of chattering green garden crickets!'
+                        ],
+                        correctAnswer: 'An AI program you can type or talk with for answers!',
+                        hint: 'Ooh, close! A chatbot is like a fast digital pen-pal program designed to chat and answer questions!',
+                        successMsg: 'Brilliant! Chatbots use language AI to answer questions—always best explored together with trusted adults!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 8 — DOMAIN V: PREDICTION, VISION & REAL-WORLD HELPERS (#36–#40)
+               =============================================================== */
+            {
+                id: 8,
+                inCore50: true,
+                tier: 'The Stem',
+                title: '8. Stem: Predicting & Helping',
+                icon: '🔮',
+                subject: 'Domain V: Weather Clues, Doctor Helpers, Smart Gardens, Vision & Chess',
+                characterId: 'svg-ruru',
+                questions: [
+                    {
+                        conceptNumber: 36,
+                        conceptName: 'Predicting Weather From Past Data',
+                        instruction: 'How does AI help weather forecasters guess if rain is coming?',
+                        visualEmoji: '☁️',
+                        options: [
+                            'By studying past cloud, wind, and temperature patterns across the sky!',
+                            'By asking chatty seagulls whether shiny gumboots look fashionable today!',
+                            'By opening bright yellow umbrellas indoors until raindrops magically appear!'
+                        ],
+                        correctAnswer: 'By studying past cloud, wind, and temperature patterns across the sky!',
+                        hint: 'Good try! Weather AI studies thousands of past wind and cloud clues to spot upcoming storms early!',
+                        successMsg: 'Ka pai! Studying past weather data helps AI and scientists forecast sunny days and rainy clouds!'
+                    },
+                    {
+                        conceptNumber: 37,
+                        conceptName: 'AI Helping Doctors Care for People',
+                        instruction: 'How can clever AI tools support kind doctors in busy hospitals?',
+                        visualEmoji: '🩺',
+                        options: [
+                            'By spotting tiny hidden clues in medical pictures for doctors fast!',
+                            'Computers run away hiding under beds because stethoscopes look too shiny!',
+                            'They only hand out colourful dinosaur stickers inside sunny waiting rooms!'
+                        ],
+                        correctAnswer: 'By spotting tiny hidden clues in medical pictures for doctors fast!',
+                        hint: 'Nearly! AI acts like a super-sharp magnifying glass helping doctors spot tiny health clues early!',
+                        successMsg: 'Awesome! AI helps doctors check scans carefully, while caring human doctors make the health decisions!'
+                    },
+                    {
+                        conceptNumber: 38,
+                        conceptName: 'Smart Farming & Kaitiakitanga',
+                        instruction: 'How can helpful AI support farmers growing yummy fruit and vegetables?',
+                        visualEmoji: '🌱',
+                        options: [
+                            'By noticing when thirsty garden soil needs just enough fresh water!',
+                            'By sneaking out at midnight to gobble every single crunchy seed!',
+                            'Only by singing loud opera tunes beside sleepy green pumpkin vines!'
+                        ],
+                        correctAnswer: 'By noticing when thirsty garden soil needs just enough fresh water!',
+                        hint: 'Almost! Smart garden sensors and AI save precious water by telling farmers right when plants feel thirsty!',
+                        successMsg: 'Tino pai! Smart farming AI saves water and cares for healthy crops—showing Kaitiakitanga for our land!'
+                    },
+                    {
+                        conceptNumber: 39,
+                        conceptName: 'Computer Vision',
+                        instruction: 'What do builders mean by the cool phrase Computer Vision?',
+                        visualEmoji: '👁️',
+                        options: [
+                            'Teaching computer software to recognise objects and shapes inside pictures!',
+                            'Putting giant sparkly plastic spectacles onto the front of every laptop!',
+                            'A sleepy desktop screen daydreaming softly about fluffy toasted marshmallows!'
+                        ],
+                        correctAnswer: 'Teaching computer software to recognise objects and shapes inside pictures!',
+                        hint: 'Ooh, close! Computer Vision helps software tell a dog from a cat or a tree from a road sign!',
+                        successMsg: 'Ka pai! Computer Vision lets machines understand photographs so they can help safely in the world!'
+                    },
+                    {
+                        conceptNumber: 40,
+                        conceptName: 'Strategic Game Planning',
+                        instruction: 'How does an AI program play a clever game of chess?',
+                        visualEmoji: '♟️',
+                        options: [
+                            'It tests thousands of future board moves quickly to pick wisely!',
+                            'It sneakily hides wooden chess knights underneath soft woollen sofa cushions!',
+                            'It phones a friendly neighbour to whisper every single piece move!'
+                        ],
+                        correctAnswer: 'It tests thousands of future board moves quickly to pick wisely!',
+                        hint: 'Good thinking! Game AI looks many turns ahead inside its memory to find a smart winning strategy!',
+                        successMsg: 'Brilliant! Planning many steps ahead lets AI play games like chess—and solve real-world puzzles too!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 9 — DOMAIN VI: FAIRNESS, TRUST & HUMAN STEWARDSHIP (#41–#45)
+               =============================================================== */
+            {
+                id: 9,
+                inCore50: true,
+                tier: 'The Bloom',
+                title: '9. Bloom: Fairness & Trust',
+                icon: '⚖️',
+                subject: 'Domain VI: Teaching Kindness, Spotting Bias, Fixing Data, Deepfakes & Checking',
+                characterId: 'svg-takahe',
+                questions: [
+                    {
+                        conceptNumber: 41,
+                        conceptName: 'Teaching AI to Be Fair',
+                        instruction: 'Is an AI helper always completely fair all by itself?',
+                        visualEmoji: '⚖️',
+                        options: [
+                            'Only when caring human builders teach it with fair, balanced examples!',
+                            'Yes, computer programs are born magical and never make unfair slips!',
+                            'No, every computer chip wakes up grumpy and refuses to share!'
+                        ],
+                        correctAnswer: 'Only when caring human builders teach it with fair, balanced examples!',
+                        hint: 'Ooh, close! AI mirrors what it learns from people, so humans must carefully teach it to be fair!',
+                        successMsg: 'Ka pai! Fairness does not happen by accident—kind humans must check and guide AI carefully!'
+                    },
+                    {
+                        conceptNumber: 42,
+                        conceptName: 'Understanding Algorithmic Bias',
+                        instruction: 'What is Bias when an AI system makes an unfair mistake?',
+                        visualEmoji: '🔍',
+                        options: [
+                            'An unfair guess caused by missing or uneven training puzzle pieces!',
+                            'A sweet purple berry growing beside tall bushes in autumn forests!',
+                            'A noisy mechanical sneeze whenever dusty wind blows across a desk!'
+                        ],
+                        correctAnswer: 'An unfair guess caused by missing or uneven training puzzle pieces!',
+                        hint: 'Good try! If an AI only sees half the puzzle pieces, its guesses become lopsided—we call that bias!',
+                        successMsg: 'Awesome! Bias happens when training data leaves groups out, causing unfair guesses we need to fix!'
+                    },
+                    {
+                        conceptNumber: 43,
+                        conceptName: 'Fixing Unfair AI With Better Data',
+                        instruction: 'How can thoughtful engineers fix an AI that makes unfair guesses?',
+                        visualEmoji: '🛠️',
+                        options: [
+                            'By giving it fairer, more complete puzzle pieces from everyone included!',
+                            'By scrubbing the computer keyboard vigorously with bubbly lavender hand soap!',
+                            'By painting bright turquoise polka dots across the shiny laptop lid!'
+                        ],
+                        correctAnswer: 'By giving it fairer, more complete puzzle pieces from everyone included!',
+                        hint: 'Nearly! Adding fair, diverse examples that include everyone helps balance the AI\'s learning!',
+                        successMsg: 'Tino pai! Better, fairer, inclusive data and careful testing help fix unfair AI bias!'
+                    },
+                    {
+                        conceptNumber: 44,
+                        conceptName: 'Spotting Deepfakes & Visual Tricks',
+                        instruction: 'Can AI tools create pretend photos or trick videos called deepfakes?',
+                        visualEmoji: '🎭',
+                        options: [
+                            'Yes, AI can craft realistic pretend videos, so we check carefully!',
+                            'No, every picture on glowing screens always shows real-life truth!',
+                            'Computers only make pretend silly tricks on spooky autumn dress-up nights!'
+                        ],
+                        correctAnswer: 'Yes, AI can craft realistic pretend videos, so we check carefully!',
+                        hint: 'Almost! Clever AI can invent pretend pictures and videos called deepfakes, so always double-check with adults!',
+                        successMsg: 'Ka pai! Knowing about pretend deepfakes helps us pause, look closely, and check with trusted whānau!'
+                    },
+                    {
+                        conceptNumber: 45,
+                        conceptName: 'Critical Thinking & Fact-Checking',
+                        instruction: 'Should we believe every single thing an AI tells us straightaway?',
+                        visualEmoji: '🧐',
+                        options: [
+                            'No, we use our own clever human brain and check facts!',
+                            'Yes, glowing screens are always one hundred percent right every time!',
+                            'Only whenever the computer speaks in a super gentle quiet whisper!'
+                        ],
+                        correctAnswer: 'No, we use our own clever human brain and check facts!',
+                        hint: 'Ooh, close! AI can sometimes make silly guesses with confidence, so our human brain is the best checker!',
+                        successMsg: 'Brilliant! Your curious human brain—plus trusted kaiako and whānau—is always the smartest fact-checker!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 10 — DOMAIN VI: FAIRNESS, TRUST & HUMAN STEWARDSHIP (#46–#50)
+               =============================================================== */
+            {
+                id: 10,
+                inCore50: true,
+                tier: 'The Bloom',
+                title: '10. Bloom: Humans in Charge!',
+                icon: '👑',
+                subject: 'Domain VI: Clear Rules, Teaching Kiwi, Robot Bodies, Golden Safety & Human Boss',
+                characterId: 'svg-kakapo',
+                questions: [
+                    {
+                        conceptNumber: 46,
+                        conceptName: 'Giving Clear Helpful Rules',
+                        instruction: 'If your tidy robot cleaned your room, what clear rule helps?',
+                        visualEmoji: '🧹',
+                        options: [
+                            'Place all wooden blocks neatly back inside the labelled toy box!',
+                            'Toss every clean slipper and storybook straight out into muddy gardens!',
+                            'Curl up on soft pillows and snore loudly all sunny afternoon!'
+                        ],
+                        correctAnswer: 'Place all wooden blocks neatly back inside the labelled toy box!',
+                        hint: 'Good try! Robots take instructions very literally, so clear, tidy rules help them do great work!',
+                        successMsg: 'Ka pai! Giving clear, specific instructions is the secret to guiding helpful robots safely!'
+                    },
+                    {
+                        conceptNumber: 47,
+                        conceptName: 'Teaching Local Aotearoa Knowledge',
+                        instruction: 'If an AI did not know a Kiwi bird, how could you teach it?',
+                        visualEmoji: '🥝',
+                        options: [
+                            'Show it clear Kiwi bird photos so it learns unique shapes!',
+                            'Hide every picture of Aotearoa wildlife deep inside a dark drawer!',
+                            'Stay completely quiet and hope the screen guesses right by luck!'
+                        ],
+                        correctAnswer: 'Show it clear Kiwi bird photos so it learns unique shapes!',
+                        hint: 'Nearly! Sharing good examples of our special Aotearoa birds helps AI learn about our local world!',
+                        successMsg: 'Awesome! You are a wonderful teacher—sharing local examples helps AI recognise Aotearoa taonga!'
+                    },
+                    {
+                        conceptNumber: 48,
+                        conceptName: 'Combining AI Software With Robot Hardware',
+                        instruction: 'What does an AI brain need to build a real beach sandcastle?',
+                        visualEmoji: '🏖️',
+                        options: [
+                            'A sturdy robot body with helpful hands and a little spade!',
+                            'Just its digital thinking software sitting inside a distant cloud computer!',
+                            'A shiny pair of purple sunglasses resting on a beach towel!'
+                        ],
+                        correctAnswer: 'A sturdy robot body with helpful hands and a little spade!',
+                        hint: 'Almost! Digital software thinks of the plan, while physical robot hardware does the real-world scooping!',
+                        successMsg: 'Tino pai! Smart software needs a physical robot body whenever a job needs real-world hands!'
+                    },
+                    {
+                        conceptNumber: 49,
+                        conceptName: 'The Golden Rule of Safe AI',
+                        instruction: 'What is the most important golden rule we teach every AI?',
+                        visualEmoji: '🛡️',
+                        options: [
+                            'Always help people kindly, protect our planet, and keep everyone safe!',
+                            'Gobble up every warm chocolate biscuit baked in the school kitchen!',
+                            'Play noisy blinking video games non-stop without ever helping any person!'
+                        ],
+                        correctAnswer: 'Always help people kindly, protect our planet, and keep everyone safe!',
+                        hint: 'Ooh, close! Above everything else, technology should always care for people, safety, and our planet!',
+                        successMsg: 'Ka pai! Keeping people safe and showing Manaakitanga is the golden rule of responsible AI!'
+                    },
+                    {
+                        conceptNumber: 50,
+                        conceptName: 'Meaningful Human Control',
+                        instruction: 'Who always stays the caring boss in charge of helpful AI?',
+                        visualEmoji: '👑',
+                        options: [
+                            'Caring humans like us always stay in charge of guiding AI!',
+                            'Bossy computer screens take over and tell families what to do!',
+                            'A tiny plastic computer mouse squeaks orders from the classroom desk!'
+                        ],
+                        correctAnswer: 'Caring humans like us always stay in charge of guiding AI!',
+                        hint: 'Ooh, close! AI is a helpful tool—just like a paintbrush or scooter, caring humans always stay the boss!',
+                        successMsg: 'Tino pai rawa atu! Caring humans always stay in charge—you are a responsible AI leader!'
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           5. DYNAMIC CURRICULUM HELPER (Zero Hardcoded 10/12/50/60/110 Caps)
+              - Scales automatically to whatever levels exist in allLevelsData
+           ===================================================================== */
+        const CurriculumHelper = {
+            mode: 'core50',
+
+            getActiveLevels() {
+                return allLevelsData.filter(lvl => lvl.inCore50);
+            },
+
+            getAllConceptSet() {
+                const valid = new Set();
+                allLevelsData.forEach(lvl => {
+                    lvl.questions.forEach(q => valid.add(q.conceptNumber));
+                });
+                return valid;
+            },
+
+            getActiveConceptSet() {
+                const active = new Set();
+                this.getActiveLevels().forEach(lvl => {
+                    lvl.questions.forEach(q => active.add(q.conceptNumber));
+                });
+                return active;
+            },
+
+            getTotalActiveConcepts() {
+                return this.getActiveLevels().reduce((sum, lvl) => sum + lvl.questions.length, 0);
+            },
+
+            getMaxLevelId() {
+                const levels = this.getActiveLevels();
+                return levels.length > 0 ? levels[levels.length - 1].id : 1;
+            },
+
+            getNextLevelId(currentId) {
+                const levels = this.getActiveLevels();
+                const idx = levels.findIndex(l => l.id === currentId);
+                return (idx >= 0 && idx < levels.length - 1) ? levels[idx + 1].id : null;
+            }
+        };
+
+        /* =====================================================================
+           6. GAME STATE & NON-POLLUTING QA PREVIEW PERSISTENCE
+              - Unique per-subject STORAGE_KEY
+              - QA Preview answers stay isolated in qaMasteredConcepts
+           ===================================================================== */
+        const STORAGE_KEY = 'piwakawaka_advanced_ai_v1';
+
+        const GameState = {
+            unlockedLevel: 1,
+            qaUnlockAll: false,
+            autoReadChoices: true,
+            masteredConcepts: new Set(),
+            qaMasteredConcepts: new Set(),
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            questionSolved: false,
+            isAdvancing: false,
+
+            isConceptMastered(conceptNumber) {
+                return this.masteredConcepts.has(conceptNumber) ||
+                    (this.qaUnlockAll && this.qaMasteredConcepts.has(conceptNumber));
+            },
+
+            getActiveMasteredCount() {
+                const activeSet = CurriculumHelper.getActiveConceptSet();
+                let count = 0;
+                activeSet.forEach(num => {
+                    if (this.masteredConcepts.has(num)) count++;
+                });
+                return count;
+            },
+
+            load() {
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') return;
+                    const maxPossibleLevel = allLevelsData.reduce((m, l) => Math.max(m, l.id), 1);
+                    if (Number.isInteger(parsed.unlockedLevel) && parsed.unlockedLevel >= 1 && parsed.unlockedLevel <= maxPossibleLevel) {
+                        this.unlockedLevel = parsed.unlockedLevel;
+                    }
+                    const validConcepts = CurriculumHelper.getAllConceptSet();
+                    if (Array.isArray(parsed.masteredConcepts)) {
+                        this.masteredConcepts = new Set(
+                            parsed.masteredConcepts.filter(n => validConcepts.has(n))
+                        );
+                    }
+                    if (typeof parsed.autoReadChoices === 'boolean') {
+                        this.autoReadChoices = parsed.autoReadChoices;
+                    }
+                } catch (_) {
+                    // Storage may be restricted in sandboxed iFrames; fail gracefully
+                }
+            },
+
+            save() {
+                // Hard guard: never overwrite real learner progress while QA Preview Mode is active
+                if (this.qaUnlockAll) return;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        unlockedLevel: this.unlockedLevel,
+                        masteredConcepts: Array.from(this.masteredConcepts),
+                        autoReadChoices: this.autoReadChoices
+                    }));
+                } catch (_) {
+                    // Ignore quota or sandboxed storage errors gracefully
+                }
+            },
+
+            reset() {
+                this.unlockedLevel = 1;
+                this.qaUnlockAll = false;
+                this.masteredConcepts.clear();
+                this.qaMasteredConcepts.clear();
+                this.save();
+            }
+        };
+
+        /* =====================================================================
+           7. DECOUPLED TONE.JS SOUND MANAGER (SFX Default ON, Music Default OFF)
+              - Fixes legacy bug where SFX were muted unless music was playing
+           ===================================================================== */
+        const SoundManager = {
+            isSfxEnabled: true,
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureReady() {
+                if (typeof Tone === 'undefined') return false;
+                try {
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) {
+                        this.initSynths();
+                    }
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            },
+
+            initSynths() {
+                try {
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -14;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.03, decay: 0.25, sustain: 0.18, release: 0.8 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -10;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 1.8,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.22, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -11;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.18, decay: 0.3, sustain: 0.15, release: 0.9 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -26;
+
+                    const melodies = [
+                        [{ time: '0:0:0', note: 'C4', dur: '4n' }, { time: '0:1:0', note: 'E4', dur: '4n' }, { time: '0:2:0', note: 'G4', dur: '2n' }],
+                        [{ time: '0:0:0', note: 'F4', dur: '4n' }, { time: '0:1:0', note: 'A4', dur: '4n' }, { time: '0:2:0', note: 'G4', dur: '2n' }]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, val) => {
+                            try { this.bgMusic.triggerAttackRelease(val.note, val.dur, time); } catch (_) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 94;
+                    this.initialized = true;
+                } catch (_) {
+                    this.initialized = false;
+                }
+            },
+
+            async playClick() {
+                if (!this.isSfxEnabled) return;
+                if (!(await this.ensureReady())) return;
+                try { this.uiSynth.triggerAttackRelease('A5', '32n'); } catch (_) {}
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                if (!(await this.ensureReady())) return;
+                try {
+                    const now = Tone.now();
+                    this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '8n', now);
+                } catch (_) {}
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                if (!(await this.ensureReady())) return;
+                try { this.errorSynth.triggerAttackRelease('D2', '8n'); } catch (_) {}
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (btn) {
+                    btn.textContent = this.isSfxEnabled ? '🔔' : '🔕';
+                    btn.title = this.isSfxEnabled ? 'Sound Effects: ON' : 'Sound Effects: OFF';
+                    btn.setAttribute('aria-pressed', String(this.isSfxEnabled));
+                    btn.classList.toggle('bg-emerald-700', this.isSfxEnabled);
+                    btn.classList.toggle('hover:bg-emerald-600', this.isSfxEnabled);
+                    btn.classList.toggle('bg-slate-500', !this.isSfxEnabled);
+                    btn.classList.toggle('hover:bg-slate-600', !this.isSfxEnabled);
+                }
+                if (this.isSfxEnabled) this.playClick();
+            },
+
+            async toggleMusic() {
+                if (!(await this.ensureReady())) return;
+                const btn = document.getElementById('btn-music');
+                try {
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                    }
+                    if (btn) {
+                        btn.title = this.isMusicPlaying ? 'Background Music: ON' : 'Background Music: OFF';
+                        btn.setAttribute('aria-pressed', String(this.isMusicPlaying));
+                        btn.classList.toggle('bg-teal-700', this.isMusicPlaying);
+                        btn.classList.toggle('bg-slate-500', !this.isMusicPlaying);
+                    }
+                } catch (_) {}
+            }
+        };
+
+        /* =====================================================================
+           8. RESPECTFUL SINGLE-VOICE STORYTIME AUDIO ENGINE (Ages 4-6)
+              - Fixes legacy "AI" substring bug ("brain" -> "brA In", etc.) via
+                case-sensitive ALL-CAPS acronym guard (/^[A-Z0-9]{2,6}$/ + gu)
+                and Unicode word-boundary lookarounds
+              - Warm female ranking: en-NZ -> en-AU -> en-GB -> en-US
+              - Immediate startup auto-read with seamless autoplay-policy fallback
+              - Full-journey sequential auto-read (question + 3 choices, hints,
+                takeaways, level complete, grand finale)
+              - First-pointer iOS Safari speech priming + mobile chunkWatchdog
+           ===================================================================== */
+        const SpeechEngine = {
+            modes: [
+                { rate: 0.76, pauseMs: 420, label: 'Slow', icon: '🐢', title: 'Voice Speed: Storytime Slow (Best for Ages 4-6)' },
+                { rate: 0.68, pauseMs: 520, label: 'Extra', icon: '🐌', title: 'Voice Speed: Extra Gentle' },
+                { rate: 0.86, pauseMs: 300, label: 'Normal', icon: '🐇', title: 'Voice Speed: Relaxed Normal' }
+            ],
+            modeIndex: 0,
+            voices: [],
+            selectedVoice: null,
+            userLockedVoice: false,
+            isPrimed: false,
+            isSpeaking: false,
+            activeTargetEl: null,
+            sessionId: 0,
+            chunkTimer: null,
+            chunkWatchdog: null,
+            startupProbeTimer: null,
+            startupSpeechPending: false,
+            hasPlayedAnySpeech: false,
+            activeUtterance: null,
+
+            // Pruned, AI-journey-calibrated Te Reo Māori + active AI lexicon
+            englishSpokenMap: {
+                'Tino pai rawa atu': 'Fantastic work',
+                'Tino Pai Rawa Atu': 'Fantastic work',
+                'Te Reo Māori': 'the Maori language',
+                'Te Mātaiaho': 'the New Zealand curriculum',
+                'Te Whāriki': 'the early learning curriculum',
+                'Kaitiakitanga': 'caring guardianship',
+                'Manaakitanga': 'warm kindness and care',
+                'Pīwakawaka': 'Fantail',
+                'Aotearoa': 'New Zealand',
+                'Tamariki': 'children',
+                'Taonga': 'treasures',
+                'Kaiako': 'teacher',
+                'Kura': 'school',
+                'Whānau': 'family',
+                'Māori': 'Maori',
+                'Kia ora': 'Hello',
+                'Ka pai': 'Great job',
+                'Tino pai': 'Awesome job',
+                'Kākāpō': 'night parrot',
+                'Takahē': 'Takahe bird',
+                'Kererū': 'wood pigeon',
+                'Kekeno': 'fur seal',
+                'Whio': 'blue duck',
+                'Ruru': 'morepork owl',
+                'Tūī': 'Tui bird',
+                'AI': 'A I'
+            },
+
+            get pacing() {
+                return this.modes[this.modeIndex];
+            },
+
+            cyclePacing() {
+                this.modeIndex = (this.modeIndex + 1) % this.modes.length;
+                return this.pacing;
+            },
+
+            // Warmly unlocks iOS Safari SpeechSynthesis on the very first user gesture
+            primeForIOS() {
+                if (this.isPrimed || !('speechSynthesis' in window)) return;
+                this.isPrimed = true;
+                try {
+                    if (this.isSpeaking || window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
+                    const primer = new SpeechSynthesisUtterance(' ');
+                    primer.volume = 0;
+                    primer.rate = 10;
+                    window.speechSynthesis.speak(primer);
+                } catch (_) {}
+            },
+
+            // Score voices: strictly prioritise warm female en-NZ -> en-AU -> en-GB -> en-US
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                if (!lang.startsWith('en')) return -100;
+
+                const name = (voice.name || '').toLowerCase();
+                const maleHints = [
+                    'gordon', 'daniel', 'mitchell', 'david', 'mark', 'george', 'alex', 'fred',
+                    'aaron', 'arthur', 'james', 'william', 'ryan', 'liam', 'oliver', 'thomas',
+                    'guy', 'christopher', 'eric', 'roger', 'steffan', 'rishi', 'male', 'man'
+                ];
+                const femaleHints = [
+                    'molly', 'aria', 'samantha', 'karen', 'catherine', 'natasha', 'hayley',
+                    'hazel', 'sonia', 'libby', 'martha', 'serena', 'kate', 'moira', 'jenny',
+                    'ava', 'allison', 'fiona', 'victoria', 'female', 'woman'
+                ];
+
+                let score = 0;
+                if (lang === 'en-nz') score += 400;
+                else if (lang === 'en-au') score += 300;
+                else if (lang === 'en-gb') score += 200;
+                else if (lang === 'en-us') score += 100;
+                else score += 50;
+
+                if (femaleHints.some(h => name.includes(h))) score += 45;
+                if (maleHints.some(h => name.includes(h))) score -= 180;
+                if (name.includes('natural') || name.includes('google')) score += 15;
+                return score;
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const rawVoices = window.speechSynthesis.getVoices() || [];
+                const enVoices = rawVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+                enVoices.sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+                this.voices = enVoices;
+
+                if (!this.userLockedVoice && enVoices.length > 0) {
+                    this.selectedVoice = enVoices[0];
+                }
+                this.populateVoiceSelector();
+            },
+
+            populateVoiceSelector() {
+                const select = document.getElementById('voice-selector');
+                if (!select) return;
+                select.textContent = '';
+
+                if (this.voices.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Browser Voice (Loading...)';
+                    select.appendChild(opt);
+                    return;
+                }
+
+                this.voices.forEach((voice, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = voice.voiceURI;
+                    const recTag = idx === 0 ? ' ★ Recommended' : '';
+                    opt.textContent = `${voice.name} (${voice.lang})${recTag}`;
+                    if (this.selectedVoice && voice.voiceURI === this.selectedVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safe = String(text);
+
+                // Sort keys longest-first so multi-word phrases replace cleanly before shorter keys
+                const sortedKeys = Object.keys(this.englishSpokenMap).sort((a, b) => b.length - a.length);
+                for (const key of sortedKeys) {
+                    const replacement = this.englishSpokenMap[key];
+                    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    // Case-sensitive ALL-CAPS acronym guard prevents "AI" from corrupting "brain", "again", "fair", "said", etc.
+                    const isAcronym = /^[A-Z0-9]{2,6}$/.test(key);
+                    const flags = isAcronym ? 'gu' : 'giu';
+                    const fallbackFlags = isAcronym ? 'g' : 'gi';
+                    try {
+                        const re = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(${escaped})(?![\\p{L}\\p{M}\\p{N}])`, flags);
+                        safe = safe.replace(re, replacement);
+                    } catch (_) {
+                        const fallbackRe = new RegExp(`(^|[^a-zA-ZāēīōūĀĒĪŌŪ0-9])(${escaped})(?=[^a-zA-ZāēīōūĀĒĪŌŪ0-9]|$)`, fallbackFlags);
+                        safe = safe.replace(fallbackRe, `$1${replacement}`);
+                    }
+                }
+
+                // Strip pictographic emojis so TTS does not read symbols awkwardly
+                try {
+                    safe = safe.replace(/\p{Extended_Pictographic}/gu, ' ');
+                } catch (_) {}
+
+                // Strip decorative wrapping single quotes while preserving contractions (e.g. let's, AI's)
+                safe = safe.replace(/(^|[^a-zA-ZāēīōūĀĒĪŌŪ])'([^']+)'(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)/g, '$1$2');
+                safe = safe.replace(/"([^"]+)"/g, '$1');
+
+                // Convert numeric ranges (e.g., 4–6) into natural spoken phrasing
+                safe = safe.replace(/(\d)\s*[–-]\s*(\d)/g, '$1 to $2');
+
+                // Normalize parenthetical notes and dashes into natural breathing pauses
+                safe = safe.replace(/\s*\(([^)]+)\)/g, ', $1,');
+                safe = safe.replace(/\s*[—–]\s*/g, ', ');
+
+                // Smooth active AI compound terms into natural spoken Storytime prosody
+                safe = safe.replace(/\b(brand-new|two-letter|two-colour|building-block|step-by-step|colour-sorting|built-in|problem-solving|self-driving|wind-up|pen-pal|super-sharp|real-world|real-life|double-check|dress-up|fact-checker|non-stop|auto-read|pre-readers)\b/gi, m => m.replace(/-/g, ' '));
+
+                // Post-translation article & spacing cleanup (fixes "a A I" -> "an A I" and "the the" -> "the")
+                safe = safe
+                    .replace(/\b(the)\s+\1\b/gi, '$1')
+                    .replace(/\ba\s+an\b/gi, 'an')
+                    .replace(/\ban\s+a\b/gi, 'a')
+                    .replace(/\ba\s+(hour|idea|open|A I)\b/gi, 'an $1')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                return safe;
+            },
+
+            clearHighlights() {
+                document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+            },
+
+            stop() {
+                this.sessionId++;
+                this.isSpeaking = false;
+                this.activeTargetEl = null;
+                if (this.chunkTimer) {
+                    window.clearTimeout(this.chunkTimer);
+                    this.chunkTimer = null;
+                }
+                if (this.chunkWatchdog) {
+                    window.clearTimeout(this.chunkWatchdog);
+                    this.chunkWatchdog = null;
+                }
+                if (this.startupProbeTimer) {
+                    window.clearTimeout(this.startupProbeTimer);
+                    this.startupProbeTimer = null;
+                }
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                this.clearHighlights();
+                this.activeUtterance = null;
+            },
+
+            // Tap once to listen; tap the same element while speaking to stop cleanly
+            toggleSpeak(text, highlightEl = null, onEndCallback = null) {
+                if (this.isSpeaking && highlightEl && this.activeTargetEl === highlightEl) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, highlightEl, onEndCallback);
+            },
+
+            // Speak a single text string (wrapper around speakSequence)
+            speak(text, highlightEl = null, onEndCallback = null, options = {}) {
+                this.speakSequence([{ text, highlightEl }], onEndCallback, options);
+            },
+
+            // Speak an ordered sequence of items (e.g., Question prompt -> Choice 1 -> Choice 2 -> Choice 3)
+            // Interruptible instantly on any tap, navigation, or answer selection
+            speakSequence(steps, onEndCallback = null, options = {}) {
+                const validSteps = Array.isArray(steps)
+                    ? steps.filter(s => s && s.text && String(s.text).trim().length > 0)
+                    : [];
+
+                if (!('speechSynthesis' in window) || validSteps.length === 0) {
+                    if (typeof onEndCallback === 'function') TimerManager.schedule(onEndCallback, 250);
+                    return;
+                }
+
+                this.stop();
+                const currentSession = this.sessionId;
+                this.isSpeaking = true;
+                this.activeTargetEl = validSteps[0].highlightEl || null;
+
+                const isStartupAttempt = Boolean(options.isStartup);
+                const stepPauseMs = typeof options.stepPauseMs === 'number' ? options.stepPauseMs : 520;
+
+                this.chunkTimer = window.setTimeout(() => {
+                    if (currentSession !== this.sessionId) return;
+                    if (!this.selectedVoice) this.loadVoices();
+
+                    try {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                    } catch (_) {}
+
+                    // Expand each step into sentence chunks while remembering its highlight target
+                    const queue = [];
+                    validSteps.forEach((step, stepIdx) => {
+                        const cleanText = this.sanitizeForSpeech(step.text);
+                        if (!cleanText) return;
+                        const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                        const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                        chunks.forEach((chunkText, chunkIdx) => {
+                            queue.push({
+                                text: chunkText,
+                                highlightEl: step.highlightEl || null,
+                                isFirstOfStep: chunkIdx === 0,
+                                isLastOfStep: chunkIdx === chunks.length - 1,
+                                stepIdx
+                            });
+                        });
+                    });
+
+                    if (queue.length === 0) {
+                        this.stop();
+                        return;
+                    }
+
+                    const pacing = this.pacing;
+                    let idx = 0;
+                    let startedAnyChunk = false;
+
+                    const finish = () => {
+                        if (currentSession !== this.sessionId) return;
+                        if (this.chunkWatchdog) {
+                            window.clearTimeout(this.chunkWatchdog);
+                            this.chunkWatchdog = null;
+                        }
+                        if (this.startupProbeTimer) {
+                            window.clearTimeout(this.startupProbeTimer);
+                            this.startupProbeTimer = null;
+                        }
+                        this.isSpeaking = false;
+                        this.activeTargetEl = null;
+                        this.clearHighlights();
+                        this.activeUtterance = null;
+                        if (typeof onEndCallback === 'function') onEndCallback();
+                    };
+
+                    const nextChunk = () => {
+                        if (currentSession !== this.sessionId) return;
+                        if (this.chunkWatchdog) {
+                            window.clearTimeout(this.chunkWatchdog);
+                            this.chunkWatchdog = null;
+                        }
+                        if (idx >= queue.length) {
+                            finish();
+                            return;
+                        }
+
+                        const item = queue[idx];
+                        const utt = new SpeechSynthesisUtterance(item.text);
+                        this.activeUtterance = utt;
+                        if (this.selectedVoice) utt.voice = this.selectedVoice;
+                        utt.rate = pacing.rate;
+                        utt.pitch = 1.03;
+
+                        let chunkDone = false;
+                        const advanceChunk = () => {
+                            if (chunkDone || currentSession !== this.sessionId) return;
+                            chunkDone = true;
+                            if (this.chunkWatchdog) {
+                                window.clearTimeout(this.chunkWatchdog);
+                                this.chunkWatchdog = null;
+                            }
+                            idx++;
+                            if (idx < queue.length) {
+                                const pauseDelay = item.isLastOfStep ? Math.max(pacing.pauseMs, stepPauseMs) : pacing.pauseMs;
+                                this.chunkTimer = window.setTimeout(nextChunk, pauseDelay);
+                            } else {
+                                finish();
+                            }
+                        };
+
+                        utt.onstart = () => {
+                            if (currentSession !== this.sessionId) return;
+                            startedAnyChunk = true;
+                            this.hasPlayedAnySpeech = true;
+                            this.startupSpeechPending = false;
+                            if (this.startupProbeTimer) {
+                                window.clearTimeout(this.startupProbeTimer);
+                                this.startupProbeTimer = null;
+                            }
+                            const audioHint = document.getElementById('hub-audio-hint');
+                            if (audioHint && GameState.currentScreen === 'hub') {
+                                audioHint.textContent = '🔊 Storytime auto-read active • Tap banner anytime to replay or pause';
+                            }
+                            this.clearHighlights();
+                            this.activeTargetEl = item.highlightEl;
+                            if (item.highlightEl) {
+                                item.highlightEl.classList.add('tts-active');
+                            }
+                        };
+
+                        utt.onend = advanceChunk;
+                        utt.onerror = evt => {
+                            if (currentSession !== this.sessionId) return;
+                            if (isStartupAttempt && !startedAnyChunk && evt && (evt.error === 'not-allowed' || evt.error === 'interrupted')) {
+                                this.armStartupGestureFallback();
+                            }
+                            finish();
+                        };
+
+                        // If browser silently blocks pre-gesture startup speech (Chrome/Safari autoplay policy),
+                        // detect gracefully and arm instant first-tap auto-read without stalling UI
+                        if (isStartupAttempt && idx === 0) {
+                            this.startupProbeTimer = window.setTimeout(() => {
+                                if (currentSession !== this.sessionId || startedAnyChunk) return;
+                                this.armStartupGestureFallback();
+                                this.stop();
+                            }, 900);
+                        }
+
+                        // Mobile Chrome/Safari watchdog: recovers cleanly if browser silently drops onend
+                        const wordCount = Math.max(1, item.text.split(/\s+/).length);
+                        const watchdogMs = Math.max(3200, Math.round((wordCount * 650) / pacing.rate) + 1500);
+                        this.chunkWatchdog = window.setTimeout(advanceChunk, watchdogMs);
+
+                        try {
+                            window.speechSynthesis.speak(utt);
+                        } catch (_) {
+                            if (isStartupAttempt && !startedAnyChunk) {
+                                this.armStartupGestureFallback();
+                            }
+                            finish();
+                        }
+                    };
+
+                    nextChunk();
+                }, 45);
+            },
+
+            // Handles browsers that restrict Web Speech API until the very first pointer/key event
+            armStartupGestureFallback() {
+                if (this.hasPlayedAnySpeech || this.startupSpeechPending) return;
+                this.startupSpeechPending = true;
+                const audioHint = document.getElementById('hub-audio-hint');
+                if (audioHint) {
+                    audioHint.textContent = '🔊 Tap anywhere to start Pīwakawaka\'s Storytime voice!';
+                }
+            },
+
+            // Triggered immediately on startup: attempts auto-read right away once voices settle
+            startStartupAutoRead() {
+                if (!('speechSynthesis' in window)) return;
+                const welcomeText = document.getElementById('hub-instruction')?.textContent || '';
+                const hubBanner = document.getElementById('hub-banner');
+                if (!welcomeText) return;
+
+                let fired = false;
+                const triggerWelcome = () => {
+                    if (fired || GameState.currentScreen !== 'hub' || this.hasPlayedAnySpeech) return;
+                    fired = true;
+                    this.loadVoices();
+                    this.speak(welcomeText, hubBanner, null, { isStartup: true });
+                };
+
+                // If voices are already available, speak immediately; otherwise wait up to 250ms for async voice list
+                this.loadVoices();
+                if (this.voices.length > 0) {
+                    TimerManager.schedule(triggerWelcome, 80);
+                } else {
+                    const prevHandler = window.speechSynthesis.onvoiceschanged;
+                    window.speechSynthesis.onvoiceschanged = () => {
+                        if (typeof prevHandler === 'function') prevHandler();
+                        this.loadVoices();
+                        triggerWelcome();
+                    };
+                    TimerManager.schedule(triggerWelcome, 260);
+                }
+            }
+        };
+
+        /* =====================================================================
+           9. DOM HELPERS (Zero dynamic innerHTML: strictly textContent & cloneNode)
+           ===================================================================== */
+        function mountTemplate(targetEl, templateId) {
+            if (!targetEl) return;
+            targetEl.textContent = '';
+            const tpl = document.getElementById(templateId);
+            if (tpl && tpl.content) {
+                targetEl.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+
+        function clearConfetti() {
+            document.querySelectorAll('.particle').forEach(el => el.remove());
+        }
+
+        function burstAIConfetti(x, y) {
+            // Respect reduced-motion preference
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const symbols = ['🧠', '⭐', '🤖', '💡', '✨', '🌟', '🛡️'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle drop-shadow-md';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 145;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                // Remove reliably on animationend with an independent fallback
+                particle.addEventListener('animationend', () => particle.remove(), { once: true });
+                document.body.appendChild(particle);
+                window.setTimeout(() => { if (particle.isConnected) particle.remove(); }, 1100);
+            }
+        }
+
+        /* =====================================================================
+           10. SCREEN ISOLATION, HUB RENDERING & NON-POLLUTING QA UNLOCK CONTROLS
+           ===================================================================== */
+        function setActiveScreen(screenName) {
+            const hubEl = document.getElementById('screen-hub');
+            const levelEl = document.getElementById('screen-level');
+            const isHub = screenName === 'hub';
+
+            if (hubEl) {
+                hubEl.setAttribute('aria-hidden', String(!isHub));
+                hubEl.inert = !isHub;
+            }
+            if (levelEl) {
+                levelEl.setAttribute('aria-hidden', String(isHub));
+                levelEl.inert = isHub;
+            }
+        }
+
+        function updateQaUI() {
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            if (qaBtn) {
+                qaBtn.textContent = GameState.qaUnlockAll ? '🔓 QA: Unlock All (ON)' : '🔓 QA: Unlock All (OFF)';
+                qaBtn.setAttribute('aria-pressed', String(GameState.qaUnlockAll));
+                qaBtn.classList.toggle('bg-amber-700', GameState.qaUnlockAll);
+                qaBtn.classList.toggle('hover:bg-amber-600', GameState.qaUnlockAll);
+                qaBtn.classList.toggle('bg-indigo-700', !GameState.qaUnlockAll);
+                qaBtn.classList.toggle('hover:bg-indigo-600', !GameState.qaUnlockAll);
+            }
+
+            const hubQaBanner = document.getElementById('hub-qa-banner');
+            if (hubQaBanner) hubQaBanner.classList.toggle('hidden', !GameState.qaUnlockAll);
+
+            const levelQaBanner = document.getElementById('level-qa-banner');
+            if (levelQaBanner) levelQaBanner.classList.toggle('hidden', !GameState.qaUnlockAll);
+        }
+
+        function renderHub() {
+            const activeLevels = CurriculumHelper.getActiveLevels();
+            const totalConcepts = CurriculumHelper.getTotalActiveConcepts();
+            const masteredCount = GameState.getActiveMasteredCount();
+
+            const modeTag = document.getElementById('hub-mode-tag');
+            if (modeTag) {
+                modeTag.textContent = `🧠 Core ${totalConcepts} • Ages 4–6 Artificial Intelligence Journey`;
+            }
+
+            const masteryPill = document.getElementById('hub-mastery-pill');
+            if (masteryPill) {
+                masteryPill.textContent = `⭐ ${masteredCount} / ${totalConcepts} Concepts Mastered`;
+            }
+
+            updateQaUI();
+
+            const container = document.getElementById('map-nodes');
+            if (!container) return;
+            container.textContent = '';
+
+            activeLevels.forEach(level => {
+                const isLocked = !GameState.qaUnlockAll && level.id > GameState.unlockedLevel;
+                const masteredInLevel = level.questions.filter(q => GameState.masteredConcepts.has(q.conceptNumber)).length;
+                const isComplete = masteredInLevel === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                if (isLocked) btn.disabled = true; // WCAG keyboard & screen-reader lock hygiene
+                btn.className = `game-btn p-4 sm:p-6 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${
+                    isLocked
+                        ? 'bg-slate-200 level-locked text-slate-500'
+                        : isComplete
+                            ? 'bg-emerald-50 hover:bg-emerald-100/90 shadow-lg ring-2 ring-emerald-300'
+                            : 'bg-white hover:bg-emerald-50/70 shadow-lg'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-4xl sm:text-5xl drop-shadow-sm shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'flex-1 min-w-0';
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'flex items-center justify-between gap-2';
+
+                const titleEl = document.createElement('div');
+                titleEl.className = 'text-lg sm:text-2xl text-slate-800 truncate serif-heading';
+                titleEl.textContent = level.title;
+
+                const starBadge = document.createElement('span');
+                starBadge.className = `text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
+                    isComplete ? 'bg-amber-200 text-amber-950' : 'bg-slate-100 text-slate-700'
+                }`;
+                starBadge.textContent = `${masteredInLevel}/${level.questions.length} ⭐`;
+
+                titleRow.appendChild(titleEl);
+                titleRow.appendChild(starBadge);
+
+                const subEl = document.createElement('div');
+                subEl.className = `text-xs sm:text-sm font-extrabold uppercase tracking-wide mt-1 truncate ${
+                    isLocked ? 'text-slate-500' : 'text-emerald-800'
+                }`;
+                subEl.textContent = isLocked ? 'Complete previous level to unlock' : level.subject;
+
+                infoDiv.appendChild(titleRow);
+                infoDiv.appendChild(subEl);
+
+                btn.appendChild(iconDiv);
+                btn.appendChild(infoDiv);
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => loadLevel(level, false));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        /* =====================================================================
+           11. LEVEL PLAY SCREEN, MASTERY STARS & FULL-QUESTION AUTO-READ
+           ===================================================================== */
+        function renderLevelStars(level) {
+            const progressContainer = document.getElementById('level-progress');
+            if (!progressContainer) return;
+            progressContainer.textContent = '';
+
+            level.questions.forEach(q => {
+                const isMastered = GameState.isConceptMastered(q.conceptNumber);
+                const star = document.createElement('span');
+                star.textContent = '⭐';
+                star.className = `text-xs sm:text-xl leading-none ${
+                    isMastered ? 'star-filled text-amber-400' : 'star-empty text-slate-300'
+                }`;
+                star.setAttribute('aria-label', isMastered ? 'Mastered' : 'Not yet mastered');
+                progressContainer.appendChild(star);
+            });
+        }
+
+        // Builds the auto-read sequence for the active question (Prompt + optional 3 shuffled choice cards)
+        function readActiveQuestionAloud(includeChoices = GameState.autoReadChoices) {
+            if (GameState.currentScreen !== 'level' || !GameState.currentLevelObj) return;
+            const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+            const instructionBox = document.getElementById('instruction-box');
+
+            if (GameState.questionSolved) {
+                SpeechEngine.speak(currentQ.successMsg, document.getElementById('celebration-panel'));
+                return;
+            }
+
+            const steps = [{ text: currentQ.instruction, highlightEl: instructionBox }];
+            if (includeChoices) {
+                const optionBtns = document.querySelectorAll('#level-options .option-answer-btn');
+                optionBtns.forEach(btn => {
+                    const text = btn.textContent ? btn.textContent.trim() : '';
+                    if (text) steps.push({ text, highlightEl: btn });
+                });
+            }
+            SpeechEngine.speakSequence(steps);
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            if (!isNextQuestion && GameState.currentScreen === 'level') return;
+            TimerManager.clearAll();
+            clearConfetti();
+            SpeechEngine.stop();
+            SpeechEngine.startupSpeechPending = false;
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.questionSolved = false;
+            GameState.isAdvancing = false;
+
+            updateQaUI();
+
+            const nextBtn = document.getElementById('btn-next-question');
+            if (nextBtn) nextBtn.disabled = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+                setActiveScreen('level');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            // Mastery-driven stars (never prematurely lit)
+            renderLevelStars(level);
+
+            // Concept visibility pill for parents & kaiako
+            const badge = document.getElementById('concept-badge');
+            if (badge) {
+                badge.textContent = `Concept #${currentQ.conceptNumber} • ${currentQ.conceptName}`;
+            }
+
+            // Prompt, unique visual emoji icon, and endemic/native wildlife SVG host
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual').textContent = currentQ.visualEmoji;
+
+            const charEl = document.getElementById('level-character');
+            mountTemplate(charEl, level.characterId);
+            charEl.className = 'animate-float transform origin-bottom filter drop-shadow-xl';
+
+            // Reset feedback banners
+            const hintBanner = document.getElementById('feedback-hint-banner');
+            if (hintBanner) hintBanner.classList.add('hidden');
+            const celebPanel = document.getElementById('celebration-panel');
+            if (celebPanel) celebPanel.classList.add('hidden');
+
+            // Render 3 Fisher-Yates shuffled tactile pastel cards
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.textContent = '';
+
+            const pastelPalettes = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950',
+                'bg-sky-50 border-sky-300 text-sky-950',
+                'bg-amber-50 border-amber-300 text-amber-950'
+            ];
+
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((optText, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseClass = `option-answer-btn game-btn ${pastelPalettes[idx % pastelPalettes.length]} hover:brightness-95 font-extrabold text-base sm:text-2xl py-3.5 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 min-h-[74px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-md text-center`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseClass;
+                btn.dataset.baseClass = baseClass;
+                btn.dataset.cooldown = 'false';
+                btn.dataset.silentClick = 'true';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = optText;
+                btn.appendChild(labelSpan);
+
+                btn.addEventListener('click', () => handleAnswerSelection(optText, level, btn));
+
+                const ttsBtn = document.createElement('button');
+                ttsBtn.type = 'button';
+                ttsBtn.dataset.silentClick = 'true';
+                ttsBtn.className = 'option-tts-btn game-btn bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-950 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-xl sm:text-3xl shadow-md shrink-0';
+                ttsBtn.title = 'Listen to this choice';
+                ttsBtn.setAttribute('aria-label', 'Listen to choice: ' + optText);
+                ttsBtn.textContent = '🔊';
+                ttsBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    if (GameState.questionSolved) return;
+                    SpeechEngine.toggleSpeak(optText, btn);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(ttsBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            const playArea = document.getElementById('level-playarea');
+            if (playArea) playArea.scrollTop = 0;
+
+            // Auto-read the question (and its 3 shuffled choices when enabled) immediately on load
+            readActiveQuestionAloud(GameState.autoReadChoices);
+        }
+
+        /* =====================================================================
+           12. ANSWER VALIDATION (Double-Tap Protected + Dynamic Mastery + Next!)
+               - Eliminates legacy 1500ms auto-advance timing bug that cut off TTS
+           ===================================================================== */
+        function handleAnswerSelection(selectedText, level, btnElement) {
+            if (GameState.questionSolved) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const isLastInLevel = GameState.currentQuestionIndex === level.questions.length - 1;
+            const maxLevelId = CurriculumHelper.getMaxLevelId();
+
+            if (selectedText === currentQ.correctAnswer) {
+                GameState.questionSolved = true;
+
+                // Record mastery cleanly: isolated during QA Preview Mode, persisted during live learner play
+                if (GameState.qaUnlockAll) {
+                    GameState.qaMasteredConcepts.add(currentQ.conceptNumber);
+                } else {
+                    GameState.masteredConcepts.add(currentQ.conceptNumber);
+                    const nextLevelId = CurriculumHelper.getNextLevelId(level.id);
+                    if (isLastInLevel && nextLevelId && GameState.unlockedLevel === level.id) {
+                        GameState.unlockedLevel = nextLevelId;
+                    }
+                    GameState.save();
+                }
+                renderLevelStars(level);
+
+                SoundManager.playSuccess();
+
+                // Lock option buttons cleanly and clear any lingering rose-red wrong-tap flashes
+                const optionsContainer = document.getElementById('level-options');
+                optionsContainer.querySelectorAll('.option-answer-btn').forEach(el => {
+                    el.disabled = true;
+                    if (el !== btnElement && el.dataset.baseClass) {
+                        el.className = el.dataset.baseClass;
+                        el.dataset.cooldown = 'false';
+                    }
+                });
+                optionsContainer.querySelectorAll('.option-tts-btn').forEach(el => {
+                    el.disabled = true;
+                });
+
+                // Highlight winning card in celebratory emerald (high contrast emerald-700)
+                btnElement.className = 'option-answer-btn game-btn bg-emerald-700 border-emerald-800 text-white font-extrabold text-base sm:text-2xl py-3.5 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 min-h-[74px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-2xl text-center scale-[1.02]';
+
+                // Hide any previous retry hint
+                const hintBanner = document.getElementById('feedback-hint-banner');
+                if (hintBanner) hintBanner.classList.add('hidden');
+
+                // Burst AI confetti from button center (reduced-motion safe)
+                const rect = btnElement.getBoundingClientRect();
+                burstAIConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                // Make native wildlife friend bounce joyfully
+                const charEl = document.getElementById('level-character');
+                if (charEl) {
+                    charEl.classList.remove('animate-float', 'error-shake');
+                    charEl.classList.add('animate-bounce-fast');
+                }
+
+                // Reveal inline Celebration Banner & Big Tactile "Next Discovery!" Button
+                const celebPanel = document.getElementById('celebration-panel');
+                const celebMsg = document.getElementById('celebration-msg');
+                const nextBtn = document.getElementById('btn-next-question');
+
+                if (celebMsg) celebMsg.textContent = currentQ.successMsg;
+                if (nextBtn) {
+                    nextBtn.textContent = isLastInLevel
+                        ? (level.id === maxLevelId ? 'Grand Finale! 👑' : 'Finish Level! 🏅')
+                        : 'Next Discovery! ➡️';
+                }
+                if (celebPanel) {
+                    celebPanel.classList.remove('hidden');
+                    TimerManager.schedule(() => {
+                        // Container-scoped smooth scroll prevents iOS Safari position:fixed viewport jumps
+                        const playArea = document.getElementById('level-playarea');
+                        if (playArea) {
+                            const targetTop = Math.max(0, celebPanel.offsetTop - Math.round(playArea.clientHeight * 0.25));
+                            playArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+                        }
+                    }, 120);
+                }
+
+                // Speak the complete joyful takeaway aloud without ever cutting off
+                SpeechEngine.speak(currentQ.successMsg, celebPanel);
+            } else {
+                // Double-tap wrong-answer protection using dataset.baseClass & dataset.cooldown
+                if (btnElement.dataset.cooldown === 'true') return;
+                btnElement.dataset.cooldown = 'true';
+
+                SoundManager.playError();
+
+                btnElement.className = 'option-answer-btn game-btn bg-rose-600 border-rose-700 text-white font-extrabold text-base sm:text-2xl py-3.5 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 min-h-[74px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-md text-center';
+
+                TimerManager.schedule(() => {
+                    if (!GameState.questionSolved && btnElement.dataset.baseClass) {
+                        btnElement.className = btnElement.dataset.baseClass;
+                    }
+                    btnElement.dataset.cooldown = 'false';
+                }, 650);
+
+                // Gentle wobble on wildlife host
+                const charEl = document.getElementById('level-character');
+                if (charEl) {
+                    charEl.classList.remove('animate-float');
+                    void charEl.offsetWidth;
+                    charEl.classList.add('error-shake');
+                    TimerManager.schedule(() => {
+                        if (!GameState.questionSolved) {
+                            charEl.classList.remove('error-shake');
+                            charEl.classList.add('animate-float');
+                        }
+                    }, 440);
+                }
+
+                // Show gentle encouraging retry hint banner + auto-read clue
+                const hintBanner = document.getElementById('feedback-hint-banner');
+                const hintText = document.getElementById('feedback-hint-text');
+                if (hintText) hintText.textContent = currentQ.hint;
+                if (hintBanner) {
+                    hintBanner.classList.remove('hidden');
+                    // Reveal hint banner smoothly if child scrolled down to Option 3 on a narrow smartphone
+                    const playArea = document.getElementById('level-playarea');
+                    if (playArea && hintBanner.offsetTop < playArea.scrollTop + 12) {
+                        playArea.scrollTo({ top: Math.max(0, hintBanner.offsetTop - 16), behavior: 'smooth' });
+                    }
+                }
+
+                SpeechEngine.speak(currentQ.hint, hintBanner);
+            }
+        }
+
+        function advanceAfterRightAnswer() {
+            if (GameState.isAdvancing) return;
+            const level = GameState.currentLevelObj;
+            if (!level) return;
+
+            GameState.isAdvancing = true;
+            const nextBtn = document.getElementById('btn-next-question');
+            if (nextBtn) nextBtn.disabled = true;
+
+            TimerManager.clearAll();
+            SpeechEngine.stop();
+
+            const maxLevelId = CurriculumHelper.getMaxLevelId();
+            const totalConcepts = CurriculumHelper.getTotalActiveConcepts();
+            const qaSuffix = GameState.qaUnlockAll ? ' (QA Preview — saved learner progress unchanged.)' : '';
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                GameState.currentQuestionIndex++;
+                loadLevel(level, true);
+            } else if (level.id === maxLevelId) {
+                mountTemplate(document.getElementById('finale-mascot'), 'svg-piwakawaka');
+                const finaleMsg = document.getElementById('finale-msg');
+                if (finaleMsg) {
+                    finaleMsg.textContent = `You completed all ${totalConcepts} Artificial Intelligence concepts! You know how smart data, helpful patterns, kindness, and human imagination work together!${qaSuffix}`;
+                }
+                ModalManager.open('modal-finale', 'finale-box', 'btn-finale-map');
+                burstAIConfetti(window.innerWidth / 2, window.innerHeight / 3);
+                SpeechEngine.speak(`Tino pai rawa atu! You completed all ${totalConcepts} Artificial Intelligence concepts! You know how smart data, helpful patterns, kindness, and human imagination work together!`);
+            } else {
+                document.getElementById('success-title').textContent = `Ka pai! ${level.title} Complete!`;
+                document.getElementById('success-msg').textContent = `You unlocked ${level.questions.length} more Artificial Intelligence superpowers! Ready for the next adventure?${qaSuffix}`;
+                ModalManager.open('modal-success', 'success-box', 'btn-next-level');
+                SpeechEngine.speak(`Ka pai! ${level.title} complete! Ready for the next Artificial Intelligence adventure?`);
+            }
+        }
+
+        function returnToHub(focusHub = false, speakHubPrompt = false) {
+            if (GameState.currentScreen === 'hub') return;
+            TimerManager.clearAll();
+            clearConfetti();
+            SpeechEngine.stop();
+            GameState.currentScreen = 'hub';
+            GameState.questionSolved = false;
+            GameState.isAdvancing = false;
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            setActiveScreen('hub');
+            renderHub();
+            const hubScroll = document.getElementById('hub-scroll-area');
+            if (hubScroll) hubScroll.scrollTop = 0;
+            if (focusHub) {
+                const hubBanner = document.getElementById('hub-banner');
+                if (hubBanner) hubBanner.focus();
+            }
+            if (speakHubPrompt) {
+                const hubBanner = document.getElementById('hub-banner');
+                SpeechEngine.speak('Ka pai! Pick your next Artificial Intelligence adventure on the map!', hubBanner);
+            }
+        }
+
+        function closeAllModalsOnEscape() {
+            const resetModal = document.getElementById('modal-reset-confirm');
+            if (resetModal && !resetModal.classList.contains('hidden')) {
+                SpeechEngine.stop();
+                ModalManager.close('modal-reset-confirm', null, true);
+                return;
+            }
+            const educatorModal = document.getElementById('modal-educator');
+            if (educatorModal && !educatorModal.classList.contains('hidden')) {
+                SpeechEngine.stop();
+                ModalManager.close('modal-educator', 'educator-box', true);
+                return;
+            }
+            const successModal = document.getElementById('modal-success');
+            if (successModal && !successModal.classList.contains('hidden')) {
+                ModalManager.close('modal-success', 'success-box', false);
+                returnToHub(true, true);
+                return;
+            }
+            const finaleModal = document.getElementById('modal-finale');
+            if (finaleModal && !finaleModal.classList.contains('hidden')) {
+                ModalManager.close('modal-finale', 'finale-box', false);
+                returnToHub(true, true);
+            }
+        }
+
+        /* =====================================================================
+           13. SINGLE-BOUND EVENT LISTENERS & SAFE APP BOOTSTRAP
+           ===================================================================== */
+        let hasBooted = false;
+
+        function initApp() {
+            if (hasBooted) return;
+            hasBooted = true;
+
+            GameState.load();
+
+            // Sync auto-read choices checkbox with saved preference
+            const autoReadChk = document.getElementById('chk-auto-read-choices');
+            if (autoReadChk) {
+                autoReadChk.checked = GameState.autoReadChoices;
+                autoReadChk.addEventListener('change', e => {
+                    GameState.autoReadChoices = Boolean(e.target.checked);
+                    GameState.save();
+                });
+            }
+
+            // Mount Flagship Pīwakawaka on Hub Header
+            mountTemplate(document.getElementById('hub-mascot'), 'svg-piwakawaka');
+
+            // Initialize Respectful Single-Voice Audio Engine + iOS Safari first-tap primer
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+                SpeechEngine.loadVoices();
+
+                // First-gesture handler: primes iOS Safari AND fulfills startup auto-read
+                // if a strict browser blocked pre-gesture speech on initial page load
+                const handleFirstGesture = e => {
+                    SpeechEngine.primeForIOS();
+                    if (!SpeechEngine.startupSpeechPending || GameState.currentScreen !== 'hub') return;
+                    const target = e.target instanceof Element ? e.target : null;
+                    // If user tapped a map card or audio/modal control, let that action speak immediately instead
+                    if (target && target.closest('#map-nodes button, #top-controls-bar button, #hub-banner, #btn-qa-unlock, #btn-reset-progress')) {
+                        SpeechEngine.startupSpeechPending = false;
+                        return;
+                    }
+                    SpeechEngine.startupSpeechPending = false;
+                    SpeechEngine.speak(
+                        document.getElementById('hub-instruction').textContent,
+                        document.getElementById('hub-banner')
+                    );
+                };
+                document.addEventListener('pointerdown', handleFirstGesture, { once: true, passive: true });
+                document.addEventListener('keydown', handleFirstGesture, { once: true, passive: true });
+            }
+
+            // Global Escape key handler for accessible dialog dismissal
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeAllModalsOnEscape();
+            });
+
+            // Mobile lock-screen & tab-switch audio hygiene (prevents ghost speech or stuck TTS state)
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    SpeechEngine.stop();
+                    if (SoundManager.isMusicPlaying && typeof Tone !== 'undefined') {
+                        try {
+                            Tone.Transport.pause();
+                            SoundManager.isMusicPlaying = false;
+                            const musicBtn = document.getElementById('btn-music');
+                            if (musicBtn) {
+                                musicBtn.title = 'Background Music: OFF';
+                                musicBtn.setAttribute('aria-pressed', 'false');
+                                musicBtn.classList.remove('bg-teal-700');
+                                musicBtn.classList.add('bg-slate-500');
+                            }
+                        } catch (_) {}
+                    }
+                }
+            });
+
+            // Navigation buttons
+            document.getElementById('btn-back').addEventListener('click', () => returnToHub(false, false));
+            document.getElementById('btn-next-question').addEventListener('click', advanceAfterRightAnswer);
+
+            document.getElementById('btn-next-level').addEventListener('click', () => {
+                ModalManager.close('modal-success', 'success-box', false);
+                returnToHub(true, true);
+            });
+
+            document.getElementById('btn-finale-map').addEventListener('click', () => {
+                ModalManager.close('modal-finale', 'finale-box', false);
+                returnToHub(true, true);
+            });
+
+            // Hub banner tap-to-listen / pause
+            const hubBanner = document.getElementById('hub-banner');
+            const handleHubBannerTap = () => {
+                SpeechEngine.startupSpeechPending = false;
+                SpeechEngine.toggleSpeak(
+                    document.getElementById('hub-instruction').textContent,
+                    hubBanner
+                );
+            };
+            hubBanner.addEventListener('click', handleHubBannerTap);
+            hubBanner.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleHubBannerTap();
+                }
+            });
+
+            // Single-bound unified SpeechEngine.toggleSpeak() listener on top-right Read Aloud button
+            document.getElementById('btn-speech').addEventListener('click', () => {
+                SpeechEngine.startupSpeechPending = false;
+                if (GameState.currentScreen === 'hub') {
+                    const hubScroll = document.getElementById('hub-scroll-area');
+                    if (hubScroll && hubScroll.scrollTop > 20) {
+                        hubScroll.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    SpeechEngine.toggleSpeak(
+                        document.getElementById('hub-instruction').textContent,
+                        hubBanner
+                    );
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    if (SpeechEngine.isSpeaking) {
+                        SpeechEngine.stop();
+                        return;
+                    }
+                    const playArea = document.getElementById('level-playarea');
+                    if (playArea) {
+                        if (!GameState.questionSolved && playArea.scrollTop > 20) {
+                            playArea.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else if (GameState.questionSolved) {
+                            const celebPanel = document.getElementById('celebration-panel');
+                            if (celebPanel) {
+                                const targetTop = Math.max(0, celebPanel.offsetTop - Math.round(playArea.clientHeight * 0.25));
+                                playArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+                            }
+                        }
+                    }
+                    readActiveQuestionAloud(GameState.autoReadChoices);
+                }
+            });
+
+            const instructionBox = document.getElementById('instruction-box');
+            const handleInstructionTap = () => {
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(q.instruction, instructionBox);
+                }
+            };
+            instructionBox.addEventListener('click', handleInstructionTap);
+            instructionBox.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleInstructionTap();
+                }
+            });
+
+            // Storytime Speech Pacing toggle
+            document.getElementById('btn-speed').addEventListener('click', () => {
+                SpeechEngine.startupSpeechPending = false;
+                const mode = SpeechEngine.cyclePacing();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label').textContent = mode.label;
+                const speedBtn = document.getElementById('btn-speed');
+                speedBtn.title = mode.title;
+                speedBtn.setAttribute('aria-label', mode.title);
+
+                if (GameState.currentScreen === 'hub') {
+                    const hubScroll = document.getElementById('hub-scroll-area');
+                    if (hubScroll && hubScroll.scrollTop > 20) {
+                        hubScroll.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    SpeechEngine.speak(
+                        document.getElementById('hub-instruction').textContent,
+                        hubBanner
+                    );
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const playArea = document.getElementById('level-playarea');
+                    if (playArea) {
+                        if (!GameState.questionSolved && playArea.scrollTop > 20) {
+                            playArea.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else if (GameState.questionSolved) {
+                            const celebPanel = document.getElementById('celebration-panel');
+                            if (celebPanel) {
+                                const targetTop = Math.max(0, celebPanel.offsetTop - Math.round(playArea.clientHeight * 0.25));
+                                playArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+                            }
+                        }
+                    }
+                    readActiveQuestionAloud(GameState.autoReadChoices);
+                }
+            });
+
+            // Mobile scroll cue smooth scroll
+            document.getElementById('btn-scroll-cue').addEventListener('click', () => {
+                const playArea = document.getElementById('level-playarea');
+                const optionsEl = document.getElementById('level-options');
+                if (playArea && optionsEl) {
+                    playArea.scrollTo({ top: Math.max(0, optionsEl.offsetTop - 20), behavior: 'smooth' });
+                }
+            });
+
+            // Decoupled SFX & Background Music controls
+            document.getElementById('btn-sfx').addEventListener('click', () => SoundManager.toggleSfx());
+            document.getElementById('btn-music').addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Global click SFX respecting data-silent-click="true"
+            document.body.addEventListener('click', e => {
+                const btn = e.target.closest('.game-btn');
+                if (!btn) return;
+                if (btn.dataset.silentClick === 'true' || btn.id === 'btn-sfx' || btn.id === 'btn-music') return;
+                SoundManager.playClick();
+            });
+
+            // Educator Notes Modal & Voice Selector (focuses top #educator-title so scroll stays at top!)
+            const educatorModal = document.getElementById('modal-educator');
+            const closeEducatorModal = () => {
+                SpeechEngine.stop();
+                ModalManager.close('modal-educator', 'educator-box', true);
+            };
+
+            document.getElementById('btn-educator').addEventListener('click', () => {
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                ModalManager.open('modal-educator', 'educator-box', 'educator-title');
+            });
+
+            document.getElementById('btn-close-educator').addEventListener('click', closeEducatorModal);
+            educatorModal.addEventListener('click', e => {
+                if (e.target === educatorModal) closeEducatorModal();
+            });
+
+            document.getElementById('voice-selector').addEventListener('change', e => {
+                const chosen = SpeechEngine.voices.find(v => v.voiceURI === e.target.value);
+                if (chosen) {
+                    SpeechEngine.selectedVoice = chosen;
+                    SpeechEngine.userLockedVoice = true;
+                }
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SpeechEngine.toggleSpeak(
+                    'Kia ora! Pīwakawaka says ka pai! Your human brain is amazing, AI learns from fair data, and we can always try again together!',
+                    document.getElementById('btn-test-voice')
+                );
+            });
+
+            // Toggleable Non-Polluting QA Unlock All & Custom Reset Confirmation Modal
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                GameState.qaUnlockAll = !GameState.qaUnlockAll;
+                if (!GameState.qaUnlockAll) {
+                    GameState.qaMasteredConcepts.clear();
+                }
+                renderHub();
+            });
+
+            const resetModal = document.getElementById('modal-reset-confirm');
+            document.getElementById('btn-reset-progress').addEventListener('click', () => {
+                SpeechEngine.stop();
+                ModalManager.open('modal-reset-confirm', null, 'btn-cancel-reset');
+                SpeechEngine.speak('Start fresh? Tap Cancel to keep your stars, or Yes, Reset to begin again from Level 1.');
+            });
+
+            document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+                SpeechEngine.stop();
+                ModalManager.close('modal-reset-confirm', null, true);
+            });
+
+            resetModal.addEventListener('click', e => {
+                if (e.target === resetModal) {
+                    SpeechEngine.stop();
+                    ModalManager.close('modal-reset-confirm', null, true);
+                }
+            });
+
+            document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+                SpeechEngine.stop();
+                ModalManager.close('modal-reset-confirm', null, true);
+                GameState.reset();
+                renderHub();
+                SpeechEngine.speak('All fresh and ready! Tap Level 1 to begin your Artificial Intelligence adventure!', hubBanner);
+            });
+
+            renderHub();
+            setActiveScreen('hub');
+
+            // Launch immediate Storytime auto-read on startup (with seamless autoplay-policy fallback)
+            SpeechEngine.startStartupAutoRead();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
